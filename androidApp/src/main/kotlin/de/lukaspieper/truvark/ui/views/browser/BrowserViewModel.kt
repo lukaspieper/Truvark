@@ -42,6 +42,7 @@ import kotlinx.coroutines.withContext
 import logcat.LogPriority
 import logcat.asLog
 import logcat.logcat
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.uuid.Uuid
 
 public class BrowserViewModel(
@@ -118,7 +119,7 @@ public class BrowserViewModel(
                     .conflate()
                     .transform {
                         emit(it)
-                        delay(500)
+                        delay(500.milliseconds)
                     }
                     .collect { folders ->
                         withContext(Dispatchers.Main) {
@@ -133,7 +134,7 @@ public class BrowserViewModel(
                 .conflate()
                 .transform {
                     emit(it)
-                    delay(500)
+                    delay(500.milliseconds)
                 }
                 .shareIn(this, SharingStarted.Eagerly, replay = 1)
 

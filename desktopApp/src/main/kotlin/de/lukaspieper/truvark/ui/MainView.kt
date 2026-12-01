@@ -16,7 +16,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme.shapes
@@ -42,7 +41,6 @@ import androidx.compose.ui.unit.dp
 import de.lukaspieper.truvark.ui.icons.MaterialSymbols
 import javax.swing.JFileChooser
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 public fun MainView(viewModel: MainViewModel) {
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()

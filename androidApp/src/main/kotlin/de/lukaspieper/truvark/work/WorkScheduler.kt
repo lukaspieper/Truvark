@@ -19,6 +19,7 @@ import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.WorkQuery
 import androidx.work.Worker
+import de.lukaspieper.truvark.KoinModule
 import de.lukaspieper.truvark.R
 import de.lukaspieper.truvark.common.NotificationChannel
 import kotlinx.coroutines.CoroutineScope
@@ -31,7 +32,7 @@ import logcat.logcat
 /**
  * A [WorkManager] that schedules [WorkBundle]s. For running work, notifications are shown.
  *
- * Note that most workers require [VaultModule.initializeVaultModule] to be executed before.
+ * Note that most workers require [KoinModule.createUnlockedVaultScopeOrIgnore] to be executed before.
  */
 public class WorkScheduler(private val appContext: Context) : Scheduler {
 

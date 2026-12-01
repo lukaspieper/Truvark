@@ -98,6 +98,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlin.math.roundToLong
 import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.DurationUnit
 import kotlin.uuid.Uuid
@@ -129,7 +130,7 @@ public fun CipherEntityGrid(
         if (autoScrollSpeed != 0f) {
             while (isActive) {
                 gridState.scrollBy(autoScrollSpeed)
-                delay(10)
+                delay(10.milliseconds)
             }
         }
     }

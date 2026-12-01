@@ -90,7 +90,7 @@ public class LauncherViewModel(
         }
     }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
-    public val state: MutableStateFlow<LauncherState> = MutableStateFlow<LauncherState>(LauncherState.Processing)
+    public val state: MutableStateFlow<LauncherState> = MutableStateFlow(LauncherState.Processing)
 
     public val isAnyDebuggingSettingEnabled: Flow<Boolean> = preferences.isAnyDebuggingSettingEnabled
 

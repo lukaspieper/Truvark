@@ -56,7 +56,6 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <string name="relocating_files">نقل الملفات</string>
     <string name="move_here">انقل إلى هنا</string>
     <string name="note_relocate_files_to_root">لاحظ أنه لا يمكن نقل الملفات إلى جذر الخزنة.</string>
-    <string name="folders_and_files_selected">تم تحديد %1$s مجلد و %2$s ملف</string>
     <string name="vault_name">اسم الخزنة</string>
     <string name="vault_name_change_hint">لاحظ أن اسم الخزنة غير مشفر بحيث يمكن استخدامه لتحديد الخزنة قبل فتحها.</string>
     <string name="settings_description_vault">اسم الخزنة، فتح القفل بالبصمة</string>

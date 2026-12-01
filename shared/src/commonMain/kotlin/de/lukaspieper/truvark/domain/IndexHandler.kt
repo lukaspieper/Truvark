@@ -50,7 +50,7 @@ internal abstract class IndexHandler<T>(
         } ?: emptyList()
 
         processPostDeserialization(items)
-        MutableStateFlow<List<T>>(items)
+        MutableStateFlow(items)
     }
 
     internal val items: StateFlow<List<T>> by lazy { _items.asStateFlow() }
