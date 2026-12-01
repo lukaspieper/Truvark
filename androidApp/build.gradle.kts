@@ -70,6 +70,7 @@ dependencies {
 android {
     namespace = "de.lukaspieper.truvark"
     compileSdk = 37
+    compileSdkMinor = 1
 
     defaultConfig {
         minSdk = 31
