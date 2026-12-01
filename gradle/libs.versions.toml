@@ -54,7 +54,7 @@ koin-androidx-workmanager = { module = "io.insert-koin:koin-androidx-workmanager
 koin-annotations = { module = "io.insert-koin:koin-annotations" }
 android-workmanager = { module = "androidx.work:work-runtime", version = "2.12.0" }
 android-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version = "1.2.1" }
-android-biometric-compose = { module = "androidx.biometric:biometric-compose", version = "1.4.0-alpha07" }
+android-biometric-compose = { module = "androidx.biometric:biometric-compose", version = "1.4.0-rc01" }
 android-core-splashscreen = { module = "androidx.core:core-splashscreen", version = "1.2.0" }
 androidx-exifinterface = { module = "androidx.exifinterface:exifinterface", version = "1.4.2" }
 androidx-media3-exoplayer = { module = "androidx.media3:media3-exoplayer", version.ref = "media3" }
