@@ -74,14 +74,17 @@ public class VaultFactory(
         val passwordBasedKey = AesGcmJce(hash.toRaw())
 
         val encryptedStreamingAeadKeyset = TinkProtoKeysetFormat.serializeEncryptedKeyset(
-            KeysetHandle.generateNew(PredefinedStreamingAeadParameters.AES256_GCM_HKDF_1MB),
+            KeysetHandle.generateNew(
+                PredefinedStreamingAeadParameters.AES256_GCM_HKDF_1MB,
+                RegistryConfiguration.get()
+            ),
             passwordBasedKey,
             vaultId.toByteArray() + StreamingAeadAssociatedDataSuffix,
             RegistryConfiguration.get()
         )
 
         val encryptedPrfKeyset = TinkProtoKeysetFormat.serializeEncryptedKeyset(
-            KeysetHandle.generateNew(PredefinedPrfParameters.HMAC_SHA256_PRF),
+            KeysetHandle.generateNew(PredefinedPrfParameters.HMAC_SHA256_PRF, RegistryConfiguration.get()),
             passwordBasedKey,
             vaultId.toByteArray() + PrfAssociatedDataSuffix,
             RegistryConfiguration.get()
