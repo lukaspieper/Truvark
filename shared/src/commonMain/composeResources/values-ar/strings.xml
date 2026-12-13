@@ -1,0 +1,13 @@
+<!--
+SPDX-FileCopyrightText: 2026 nemoXdev
+
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<resources>
+    <string name="enter_password">أدخل كلمة المرور</string>
+    <string name="repeat_password">أعد إدخال كلمة المرور</string>
+    <string name="confirm_vaults_password">تأكيد كلمة مرور الخزنة</string>
+    <string name="incorrect_password">كلمة المرور غير صحيحة.</string>
+    <string name="error_unlocking_vault">تعذر فتح الخزنة.</string>
+    <string name="biometric_unlocking_failed">فشل فتح القفل بالبصمة! الرجاء استخدام كلمة المرور لفتح الخزنة.</string>
+</resources>

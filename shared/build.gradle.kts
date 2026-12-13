@@ -6,9 +6,11 @@
 
 import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 import org.gradle.api.tasks.testing.logging.TestLogEvent
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
+    alias(libs.plugins.android.kotlin.multiplatform.library)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
 
@@ -17,6 +19,23 @@ plugins {
 
 kotlin {
     explicitApi()
+
+    android {
+        namespace = "de.lukaspieper.truvark.shared"
+        minSdk = 31
+
+        compileSdk {
+            version = release(37) {
+                minorApiLevel = 1
+            }
+        }
+        androidResources {
+            enable = true
+        }
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_17)
+        }
+    }
 
     compilerOptions {
         freeCompilerArgs.add("-opt-in=kotlinx.serialization.ExperimentalSerializationApi")
@@ -39,6 +58,7 @@ kotlin {
             implementation(libs.compose.runtime)
 
             api(libs.compose.material3)
+            api(libs.compose.resources)
 
             api(libs.tink.android)
             api(libs.logcat)
@@ -55,4 +75,9 @@ kotlin {
             implementation(libs.kotlinx.coroutinesSwing)
         }
     }
+}
+
+compose.resources {
+    publicResClass = true
+    packageOfResClass = "de.lukaspieper.truvark.shared.generated.resources"
 }

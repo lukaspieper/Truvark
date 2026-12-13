@@ -1,0 +1,13 @@
+<!--
+SPDX-FileCopyrightText: 2026 Lukas Pieper
+
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<resources>
+    <string name="enter_password">Passwort eingeben</string>
+    <string name="repeat_password">Passwort wiederholen</string>
+    <string name="confirm_vaults_password">Passwort des Tresors bestätigen</string>
+    <string name="incorrect_password">Das Passwort ist falsch.</string>
+    <string name="error_unlocking_vault">Der Tresor konnte nicht entsperrt werden.</string>
+    <string name="biometric_unlocking_failed">Biometrisches Entsperren fehlgeschlagen! Bitte Passwort verwenden.</string>
+</resources>

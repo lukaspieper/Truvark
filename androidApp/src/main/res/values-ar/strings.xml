@@ -7,13 +7,10 @@ SPDX-License-Identifier: GPL-3.0-or-later
 -->
 
 <resources>
-    <string name="enter_password">أدخل كلمة المرور</string>
-    <string name="incorrect_password">كلمة المرور غير صحيحة.</string>
     <string name="choose_vault_root_dir">اختر المجلد</string>
     <string name="storage_location_text">لإنشاء خزنة جديدة، اختر مجلداً فارغاً على جهازك أو بطاقة SD. لفتح خزنة موجودة، اختر مجلداً موجوداً.</string>
     <string name="set_password">تعيين كلمة المرور</string>
     <string name="setup_password_text">التشفير يعتمد على كلمة المرور. تأكد من تذكر كلمة المرور، لأنه في حال فقدانها لا توجد طريقة لاستعادة ملفاتك.</string>
-    <string name="repeat_password">أعد إدخال كلمة المرور</string>
     <string name="inputs_do_not_match">المدخلات غير متطابقة.</string>
     <string name="password_length">يجب أن تتكون كلمة المرور من %d أحرف على الأقل.</string>
     <string name="foreground_service">خدمات المقدمة</string>
@@ -31,14 +28,12 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <string name="logging">التسجيل</string>
     <string name="biometric_unlocking">فتح القفل بالبصمة</string>
     <string name="setup_biometrics">إعداد البصمة</string>
-    <string name="confirm_vaults_password">تأكيد كلمة مرور الخزنة</string>
     <string name="setup_biometrics_description">يمكن فتح خزنة واحدة فقط بالبصمة. إذا بدأت إعداد البصمة لخزنة أخرى، ستتم إزالتها تلقائياً من الخزنة السابقة.</string>
     <string name="vault_using_biometric_unlocking">هذه الخزنة مهيأة لفتح القفل بالبصمة.</string>
     <string name="create_new_folder">إنشاء مجلد جديد</string>
     <string name="folder_name">اسم المجلد</string>
     <string name="no_existing_vault_info">أنشئ خزنة جديدة أو افتح خزنة موجودة للبدء.</string>
     <string name="no_vault_found_title">لم يتم العثور على خزنة</string>
-    <string name="biometric_unlocking_failed">فشل فتح القفل بالبصمة! الرجاء استخدام كلمة المرور لفتح الخزنة.</string>
     <string name="delete_warning">أنت على وشك حذف الملفات والمجلدات المحددة. لا يمكن التراجع عن هذا!</string>
     <string name="confirm_deletion">تأكيد الحذف</string>
     <string name="encrypted_file_not_found">الملف المشفر غير موجود!</string>
@@ -49,7 +44,6 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <string name="fit_images_to_match_screen">ضبط الصور لتناسب حجم الشاشة</string>
     <string name="create_vault">إنشاء خزنة</string>
     <string name="create">إنشاء</string>
-    <string name="error_unlocking_vault">تعذر فتح الخزنة.</string>
     <string name="confirm_lock_vault">أعد الإدخال لقفل الخزنة.</string>
     <string name="decrypted_files">تم الانتهاء من فك تشفير الملفات</string>
     <string name="open_directory">فتح المجلد</string>

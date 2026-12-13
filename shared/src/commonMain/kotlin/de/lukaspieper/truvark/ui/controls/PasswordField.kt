@@ -6,7 +6,6 @@
 
 package de.lukaspieper.truvark.ui.controls
 
-import androidx.annotation.StringRes
 import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.TextObfuscationMode
@@ -20,9 +19,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import de.lukaspieper.truvark.R
+import de.lukaspieper.truvark.shared.generated.resources.Res
+import de.lukaspieper.truvark.shared.generated.resources.enter_password
+import de.lukaspieper.truvark.shared.generated.resources.incorrect_password
 import de.lukaspieper.truvark.ui.icons.MaterialSymbols
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 public fun PasswordField(
@@ -30,8 +32,8 @@ public fun PasswordField(
     modifier: Modifier = Modifier,
     passwordIsIncorrect: Boolean = false,
     onKeyboardDone: KeyboardActionHandler? = null,
-    @StringRes label: Int = R.string.enter_password,
-    @StringRes incorrectPasswordText: Int = R.string.incorrect_password
+    label: StringResource = Res.string.enter_password,
+    incorrectPasswordText: StringResource = Res.string.incorrect_password
 ) {
     var showPassword by remember { mutableStateOf(false) }
 

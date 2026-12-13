@@ -1,0 +1,13 @@
+<!--
+SPDX-FileCopyrightText: 2026 Lukas Pieper
+
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<resources>
+    <string name="enter_password">Enter password</string>
+    <string name="repeat_password">Repeat password</string>
+    <string name="confirm_vaults_password">Confirm vault's password</string>
+    <string name="incorrect_password">The password is incorrect.</string>
+    <string name="error_unlocking_vault">Vault could not be unlocked.</string>
+    <string name="biometric_unlocking_failed">Biometric unlock failed! Please use your password to unlock the vault.</string>
+</resources>

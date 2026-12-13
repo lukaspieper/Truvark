@@ -29,6 +29,7 @@ kotlin {
 
 dependencies {
     implementation(projects.shared)
+    implementation(libs.compose.resources)
 
     implementation(libs.androidx.activity.compose)
     implementation(libs.compose.uiToolingPreview)
@@ -133,9 +134,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    androidResources {
-        generateLocaleConfig = true
-    }
 }
 
 androidComponents {

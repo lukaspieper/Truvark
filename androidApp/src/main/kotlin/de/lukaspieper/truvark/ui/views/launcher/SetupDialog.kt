@@ -35,6 +35,8 @@ import androidx.compose.ui.unit.dp
 import de.lukaspieper.truvark.R
 import de.lukaspieper.truvark.data.io.DirectoryInfo
 import de.lukaspieper.truvark.domain.vault.VaultConfig
+import de.lukaspieper.truvark.shared.generated.resources.Res
+import de.lukaspieper.truvark.shared.generated.resources.repeat_password
 import de.lukaspieper.truvark.ui.controls.MaterialDialog
 import de.lukaspieper.truvark.ui.controls.PasswordField
 import de.lukaspieper.truvark.ui.preview.PagePreviews
@@ -128,7 +130,7 @@ public fun SetupDialog(
 
             PasswordField(
                 state = passwordConfirmationState,
-                label = R.string.repeat_password,
+                label = Res.string.repeat_password,
                 modifier = Modifier.fillMaxWidth()
             )
 

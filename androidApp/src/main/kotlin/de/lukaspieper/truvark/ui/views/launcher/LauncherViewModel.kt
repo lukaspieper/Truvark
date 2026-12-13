@@ -7,13 +7,11 @@
 package de.lukaspieper.truvark.ui.views.launcher
 
 import android.net.Uri
-import androidx.annotation.StringRes
 import androidx.biometric.BiometricPrompt
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import de.lukaspieper.truvark.KoinModule
-import de.lukaspieper.truvark.R
 import de.lukaspieper.truvark.data.io.AndroidFileSystem
 import de.lukaspieper.truvark.data.io.DirectoryInfo
 import de.lukaspieper.truvark.data.preferences.PersistentPreferences
@@ -21,6 +19,10 @@ import de.lukaspieper.truvark.data.preferences.models.BiometricConfig
 import de.lukaspieper.truvark.domain.crypto.BiometricCryptoProvider
 import de.lukaspieper.truvark.domain.vault.VaultConfig
 import de.lukaspieper.truvark.domain.vault.VaultFactory
+import de.lukaspieper.truvark.shared.generated.resources.Res
+import de.lukaspieper.truvark.shared.generated.resources.biometric_unlocking_failed
+import de.lukaspieper.truvark.shared.generated.resources.error_unlocking_vault
+import de.lukaspieper.truvark.shared.generated.resources.incorrect_password
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.flow.Flow
@@ -41,6 +43,7 @@ import logcat.LogPriority
 import logcat.LogPriority.DEBUG
 import logcat.asLog
 import logcat.logcat
+import org.jetbrains.compose.resources.StringResource
 import java.security.GeneralSecurityException
 import javax.crypto.Cipher
 import kotlin.uuid.Uuid
@@ -51,7 +54,7 @@ public class LauncherViewModel(
     private val vaultFactory: VaultFactory,
     private val biometricCryptoProvider: BiometricCryptoProvider
 ) : ViewModel() {
-    private val unlockingError = MutableStateFlow<Pair<Uuid, Int>?>(null)
+    private val unlockingError = MutableStateFlow<Pair<Uuid, StringResource>?>(null)
 
     // TODO: Replace this workaround to handle vault renaming.
     private val vaultEntriesRefreshGeneration = MutableStateFlow(0)
@@ -85,7 +88,7 @@ public class LauncherViewModel(
         vaults.map { vault ->
             vault.copy(
                 biometricConfig = biometricConfig?.takeIf { it.vaultId == vault.config.id },
-                unlockingErrorText = unlockingErrorPair?.takeIf { it.first == vault.config.id }?.second
+                unlockingError = unlockingErrorPair?.takeIf { it.first == vault.config.id }?.second
             )
         }
     }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
@@ -189,8 +192,8 @@ public class LauncherViewModel(
             } catch (exception: Exception) {
                 logcat(LogPriority.ERROR) { exception.asLog() }
                 unlockingError.value = recentVaultInfo.config.id to when (exception) {
-                    is GeneralSecurityException -> R.string.incorrect_password
-                    else -> R.string.error_unlocking_vault
+                    is GeneralSecurityException -> Res.string.incorrect_password
+                    else -> Res.string.error_unlocking_vault
                 }
 
                 state.value = LauncherState.Ready()
@@ -199,7 +202,7 @@ public class LauncherViewModel(
     }
 
     public fun disableBiometricUnlockingBecauseOfError(recentVaultInfo: RecentVaultInfo) {
-        unlockingError.value = recentVaultInfo.config.id to R.string.biometric_unlocking_failed
+        unlockingError.value = recentVaultInfo.config.id to Res.string.biometric_unlocking_failed
     }
 
     public fun clearRecentVaultHistory() {
@@ -213,10 +216,10 @@ public class LauncherViewModel(
         public val directory: DirectoryInfo,
         public val config: VaultConfig,
         public val biometricConfig: BiometricConfig? = null,
-        @StringRes public val unlockingErrorText: Int? = null
+        public val unlockingError: StringResource? = null
     ) {
         public val biometricUnlockAvailable: Boolean =
-            biometricConfig != null && unlockingErrorText != R.string.biometric_unlocking_failed
+            biometricConfig != null && unlockingError != Res.string.biometric_unlocking_failed
 
         init {
             require(biometricConfig == null || biometricConfig.vaultId == config.id)

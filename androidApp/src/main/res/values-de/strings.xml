@@ -7,13 +7,10 @@ SPDX-License-Identifier: GPL-3.0-or-later
 -->
 
 <resources>
-    <string name="enter_password">Passwort eingeben</string>
-    <string name="incorrect_password">Das Passwort ist falsch.</string>
     <string name="choose_vault_root_dir">Ordner auswählen</string>
     <string name="storage_location_text">Um einen neuen Tresor zu erstellen, wähle einen leeren Ordner auf Deinem Gerät oder einer SD-Karte. Wenn Du einen bestehenden Tresor öffnen möchtest, wähle den bestehenden Ordner aus.</string>
     <string name="set_password">Passwort festlegen</string>
     <string name="setup_password_text">Die Verschlüsselung hängt vom Passwort ab. Ohne Passwort gibt es keine Möglichkeit, den Zugang zu den Daten wiederherzustellen.</string>
-    <string name="repeat_password">Passwort wiederholen</string>
     <string name="inputs_do_not_match">Die Eingaben stimmen nicht überein.</string>
     <string name="password_length">Das Passwort muss mindestens %d Zeichen lang sein.</string>
     <string name="foreground_service">Vordergrunddienste</string>
@@ -31,14 +28,12 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <string name="vault">Tresor</string>
     <string name="biometric_unlocking">Biometrisches Entsperren</string>
     <string name="setup_biometrics">Biometrie einrichten</string>
-    <string name="confirm_vaults_password">Passwort des Tresors bestätigen</string>
     <string name="setup_biometrics_description">Nur ein Tresor kann biometrisch entsperrt werden. Startest Du die biometrische Einrichtung für einen anderen Tresor, wird sie aus dem vorherigen Tresor automatisch entfernt.</string>
     <string name="vault_using_biometric_unlocking">Dieser Tresor ist für das biometrische Entsperren konfiguriert.</string>
     <string name="create_new_folder">Neuen Ordner erstellen</string>
     <string name="folder_name">Ordnername</string>
     <string name="no_existing_vault_info">Erstelle einen neuen Tresor oder öffne einen vorhandenen, um loszulegen.</string>
     <string name="no_vault_found_title">Kein Tresor gefunden</string>
-    <string name="biometric_unlocking_failed">Biometrisches Entsperren fehlgeschlagen! Bitte Passwort verwenden.</string>
     <string name="confirm_deletion">Löschen bestätigen</string>
     <string name="delete_warning">Du bist dabei die ausgewählten Dateien und Ordner zu löschen. Dies kann nicht rückgängig gemacht werden!</string>
     <string name="encrypted_file_not_found">Verschlüsselte Datei nicht gefunden!</string>
@@ -49,7 +44,6 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <string name="fit_images_to_match_screen">Bilder an Displaygröße anpassen</string>
     <string name="create_vault">Tresor erstellen</string>
     <string name="create">Erstellen</string>
-    <string name="error_unlocking_vault">Der Tresor konnte nicht entsperrt werden.</string>
     <string name="confirm_lock_vault">Zum Sperren wiederholen.</string>
     <string name="decrypted_files">Entschlüsselung abgeschlossen</string>
     <string name="open_directory">Ordner öffnen</string>

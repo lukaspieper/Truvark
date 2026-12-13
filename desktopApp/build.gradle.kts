@@ -22,6 +22,7 @@ kotlin {
 
 dependencies {
     implementation(projects.shared)
+    implementation(libs.compose.resources)
 
     implementation(compose.desktop.currentOs)
     implementation(libs.kotlinx.coroutinesSwing)

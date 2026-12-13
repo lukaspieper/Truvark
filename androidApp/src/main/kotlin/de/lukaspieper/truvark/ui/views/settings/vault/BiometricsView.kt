@@ -32,6 +32,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import de.lukaspieper.truvark.R
+import de.lukaspieper.truvark.shared.generated.resources.Res
+import de.lukaspieper.truvark.shared.generated.resources.confirm_vaults_password
 import de.lukaspieper.truvark.ui.controls.InfoCard
 import de.lukaspieper.truvark.ui.controls.InfoCardState
 import de.lukaspieper.truvark.ui.controls.PasswordField
@@ -109,7 +111,7 @@ private fun SetupBiometricUnlockingView(
     ) {
         PasswordField(
             state = passwordState,
-            label = R.string.confirm_vaults_password,
+            label = Res.string.confirm_vaults_password,
             onKeyboardDone = {
                 coroutineScope.launch {
                     setupResult = setupBiometricUnlocking(passwordState.text.toString().toByteArray())

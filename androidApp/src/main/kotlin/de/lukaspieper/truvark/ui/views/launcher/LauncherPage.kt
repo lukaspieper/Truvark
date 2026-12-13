@@ -10,7 +10,6 @@ import android.Manifest
 import android.content.res.Configuration
 import android.os.Build
 import androidx.activity.compose.LocalActivity
-import androidx.annotation.StringRes
 import androidx.biometric.AuthenticationRequest
 import androidx.biometric.AuthenticationRequest.Biometric.Strength
 import androidx.biometric.AuthenticationResult
@@ -76,6 +75,8 @@ import de.lukaspieper.truvark.ListPaneRoute
 import de.lukaspieper.truvark.R
 import de.lukaspieper.truvark.Route
 import de.lukaspieper.truvark.SinglePaneRoute
+import de.lukaspieper.truvark.shared.generated.resources.Res
+import de.lukaspieper.truvark.shared.generated.resources.incorrect_password
 import de.lukaspieper.truvark.ui.controls.PageIndicator
 import de.lukaspieper.truvark.ui.controls.PasswordField
 import de.lukaspieper.truvark.ui.controls.SafeDrawingScaffold
@@ -93,7 +94,9 @@ import de.lukaspieper.truvark.ui.views.launcher.LauncherViewModel.LauncherState.
 import logcat.LogPriority
 import logcat.asLog
 import logcat.logcat
+import org.jetbrains.compose.resources.StringResource
 import kotlin.uuid.Uuid
+import org.jetbrains.compose.resources.stringResource as composeStringResource
 
 @OptIn(ExperimentalPermissionsApi::class)
 @Composable
@@ -407,7 +410,7 @@ private fun VaultUnlockCardPager(
             VaultUnlockCardView(
                 vault = vault,
                 biometricUnlockingSupported = vault.biometricUnlockAvailable && index == pagerState.currentPage,
-                unlockingErrorText = vault.unlockingErrorText.takeIf { index == pagerState.currentPage },
+                unlockingError = vault.unlockingError.takeIf { index == pagerState.currentPage },
                 unlockVaultWithPassword = { password -> unlockVaultWithPassword(vault, password) },
                 showBiometricPrompt = { showBiometricPrompt(vault) },
                 modifier = Modifier.fillMaxWidth()
@@ -420,7 +423,7 @@ private fun VaultUnlockCardPager(
 private fun VaultUnlockCardView(
     vault: LauncherViewModel.RecentVaultInfo,
     biometricUnlockingSupported: Boolean,
-    unlockingErrorText: Int?,
+    unlockingError: StringResource?,
     unlockVaultWithPassword: (ByteArray) -> Unit,
     showBiometricPrompt: () -> Unit,
     modifier: Modifier = Modifier
@@ -466,7 +469,7 @@ private fun VaultUnlockCardView(
                         bottom = MaterialTheme.paddings.extraLarge
                     )
             ) {
-                PasswordUnlockView(unlockVaultWithPassword, unlockingErrorText)
+                PasswordUnlockView(unlockVaultWithPassword, unlockingError)
 
                 if (biometricUnlockingSupported) {
                     val size = ButtonDefaults.MediumContainerHeight
@@ -497,16 +500,16 @@ private fun VaultUnlockCardView(
 @Composable
 private fun PasswordUnlockView(
     unlockWithPassword: (ByteArray) -> Unit,
-    @StringRes errorMessageResource: Int?
+    unlockingError: StringResource?
 ) {
-    if (errorMessageResource != null && errorMessageResource != R.string.incorrect_password) {
+    if (unlockingError != null && unlockingError != Res.string.incorrect_password) {
         Surface(
             shape = MaterialTheme.shapes.large,
             color = MaterialTheme.colorScheme.errorContainer,
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(
-                text = stringResource(errorMessageResource),
+                text = composeStringResource(unlockingError),
                 color = MaterialTheme.colorScheme.error,
                 modifier = Modifier.padding(MaterialTheme.paddings.medium)
             )
@@ -525,7 +528,7 @@ private fun PasswordUnlockView(
                 keyboardController?.hide()
                 unlockWithPassword(passwordState.text.toString().toByteArray())
             },
-            passwordIsIncorrect = errorMessageResource == R.string.incorrect_password,
+            passwordIsIncorrect = unlockingError == Res.string.incorrect_password,
             modifier = Modifier.weight(1f)
         )
 
