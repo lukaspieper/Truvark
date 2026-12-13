@@ -28,6 +28,9 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
 import de.lukaspieper.truvark.R
+import de.lukaspieper.truvark.shared.generated.resources.Res
+import de.lukaspieper.truvark.shared.generated.resources.create_new_folder
+import de.lukaspieper.truvark.shared.generated.resources.rename_folder
 import de.lukaspieper.truvark.ui.controls.MaterialDialog
 import de.lukaspieper.truvark.ui.preview.PagePreviews
 import de.lukaspieper.truvark.ui.preview.PreviewHost
@@ -64,7 +67,7 @@ public fun NewFolderDialog(
                 Text(text = stringResource(R.string.cancel))
             }
         },
-        title = R.string.create_new_folder
+        title = Res.string.create_new_folder
     ) {
         OutlinedTextField(
             value = folderName,
@@ -135,7 +138,7 @@ public fun RenameFolderDialog(
                 Text(text = stringResource(R.string.cancel))
             }
         },
-        title = R.string.rename_folder
+        title = Res.string.rename_folder
     ) {
         OutlinedTextField(
             value = editableFolderName,

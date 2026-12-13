@@ -40,6 +40,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import de.lukaspieper.truvark.R
+import de.lukaspieper.truvark.shared.generated.resources.Res
+import de.lukaspieper.truvark.shared.generated.resources.browser_options_title
 import de.lukaspieper.truvark.ui.controls.MaterialDialog
 import de.lukaspieper.truvark.ui.controls.SingleLineText
 import de.lukaspieper.truvark.ui.icons.MaterialSymbols
@@ -65,7 +67,7 @@ internal fun BrowserOptionsDialog(
     MaterialDialog(
         modifier = modifier,
         onDismissRequest = hideDialog,
-        title = R.string.browser_options_title,
+        title = Res.string.browser_options_title,
         titleAction = {
             IconButton(onClick = hideDialog) {
                 Icon(

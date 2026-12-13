@@ -8,8 +8,6 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 <resources>
     <string name="choose_vault_root_dir">اختر المجلد</string>
-    <string name="storage_location_text">لإنشاء خزنة جديدة، اختر مجلداً فارغاً على جهازك أو بطاقة SD. لفتح خزنة موجودة، اختر مجلداً موجوداً.</string>
-    <string name="set_password">تعيين كلمة المرور</string>
     <string name="setup_password_text">التشفير يعتمد على كلمة المرور. تأكد من تذكر كلمة المرور، لأنه في حال فقدانها لا توجد طريقة لاستعادة ملفاتك.</string>
     <string name="inputs_do_not_match">المدخلات غير متطابقة.</string>
     <string name="password_length">يجب أن تتكون كلمة المرور من %d أحرف على الأقل.</string>
@@ -20,7 +18,6 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <string name="cancel">إلغاء</string>
     <string name="delete">حذف</string>
     <string name="file_not_supported_info">هذا التنسيق غير مدعوم بعد. يمكنك ببساطة فك تشفير الملف عند الحاجة.</string>
-    <string name="create_or_open_vault">إنشاء أو فتح خزنة</string>
     <string name="clear">مسح</string>
     <string name="settings">الإعدادات</string>
     <string name="vault">الخزنة</string>
@@ -30,19 +27,16 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <string name="setup_biometrics">إعداد البصمة</string>
     <string name="setup_biometrics_description">يمكن فتح خزنة واحدة فقط بالبصمة. إذا بدأت إعداد البصمة لخزنة أخرى، ستتم إزالتها تلقائياً من الخزنة السابقة.</string>
     <string name="vault_using_biometric_unlocking">هذه الخزنة مهيأة لفتح القفل بالبصمة.</string>
-    <string name="create_new_folder">إنشاء مجلد جديد</string>
     <string name="folder_name">اسم المجلد</string>
     <string name="no_existing_vault_info">أنشئ خزنة جديدة أو افتح خزنة موجودة للبدء.</string>
     <string name="no_vault_found_title">لم يتم العثور على خزنة</string>
     <string name="delete_warning">أنت على وشك حذف الملفات والمجلدات المحددة. لا يمكن التراجع عن هذا!</string>
-    <string name="confirm_deletion">تأكيد الحذف</string>
     <string name="encrypted_file_not_found">الملف المشفر غير موجود!</string>
     <string name="notification_permission_description">مطلوب للتشفير وفك التشفير في الخلفية. يتم عرض إشعارات تقدم منخفضة الأولوية فقط.</string>
     <string name="notification_permission_title">الإشعارات مطلوبة</string>
     <string name="grant_permission">منح الإذن</string>
     <string name="open_app_settings">فتح إعدادات التطبيق</string>
     <string name="fit_images_to_match_screen">ضبط الصور لتناسب حجم الشاشة</string>
-    <string name="create_vault">إنشاء خزنة</string>
     <string name="create">إنشاء</string>
     <string name="confirm_lock_vault">أعد الإدخال لقفل الخزنة.</string>
     <string name="decrypted_files">تم الانتهاء من فك تشفير الملفات</string>
@@ -56,14 +50,11 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <string name="settings_description_app">المظهر، التصحيح</string>
     <string name="settings_legal">معلومات قانونية</string>
     <string name="settings_legal_description">التراخيص، حقوق النشر</string>
-    <string name="rename_folder">إعادة تسمية المجلد</string>
     <string name="rename">إعادة تسمية</string>
     <string name="delete_source_files">حذف الملفات المصدرية</string>
-    <string name="encrypt_files">تشفير الملفات</string>
     <string name="select">تحديد</string>
     <string name="settings_repository">GitHub</string>
     <string name="settings_repository_description">الكود المصدري، متتبع المشكلات، سجل التغييرات</string>
-    <string name="select_directory">اختر المجلد</string>
     <string name="appearance">المظهر</string>
     <string name="debugging">التصحيح</string>
     <string name="logging_description">الكتابة إلى سجل النظام (logcat)</string>

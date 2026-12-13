@@ -8,35 +8,38 @@ package de.lukaspieper.truvark.ui
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.material3.AlertDialogDefaults
-import androidx.compose.material3.BasicAlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme.shapes
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import de.lukaspieper.truvark.shared.generated.resources.Res
+import de.lukaspieper.truvark.shared.generated.resources.confirm_vaults_password
+import de.lukaspieper.truvark.shared.generated.resources.create_or_open_vault
+import de.lukaspieper.truvark.shared.generated.resources.create_vault
 import de.lukaspieper.truvark.shared.generated.resources.repeat_password
+import de.lukaspieper.truvark.shared.generated.resources.select_directory
+import de.lukaspieper.truvark.shared.generated.resources.set_password
+import de.lukaspieper.truvark.shared.generated.resources.storage_location_text
+import de.lukaspieper.truvark.shared.generated.resources.unlock_vault
+import de.lukaspieper.truvark.ui.controls.MaterialDialog
 import de.lukaspieper.truvark.ui.controls.PasswordField
 import de.lukaspieper.truvark.ui.icons.MaterialSymbols
+import de.lukaspieper.truvark.ui.theme.paddings
+import org.jetbrains.compose.resources.stringResource
 import javax.swing.JFileChooser
 
 @Composable
@@ -70,39 +73,24 @@ public fun MainView(viewModel: MainViewModel) {
     }
 
     if (openDialog) {
-        BasicAlertDialog(
-            onDismissRequest = {
-                // This dialog cannot be dismissed by pressing outside
-            }
-        ) {
-            Surface(
-                modifier = Modifier
-                    .wrapContentWidth()
-                    .wrapContentHeight(),
-                shape = shapes.large,
-                tonalElevation = AlertDialogDefaults.TonalElevation
-            ) {
-                if (viewModel.directory == null) {
-                    DirectorySelection(viewModel)
-                } else if (viewModel.vaultConfig == null) {
-                    VaultCreation(viewModel)
-                } else {
-                    VaultUnlocking(viewModel)
-                }
-            }
+        when {
+            viewModel.directory == null -> DirectorySelectionDialog(viewModel)
+            viewModel.vaultConfig == null -> VaultCreationDialog(viewModel)
+            else -> VaultUnlockingDialog(viewModel)
         }
     }
 }
 
 @Composable
-public fun DirectorySelection(viewModel: MainViewModel) {
-    Column(modifier = Modifier.padding(16.dp)) {
-        Text("Open an existing vault or choose an empty directory to create a new vault.")
-        Spacer(modifier = Modifier.height(24.dp))
-        TextButton(
-            onClick = {
+private fun DirectorySelectionDialog(viewModel: MainViewModel) {
+    val selectDirectoryText = stringResource(Res.string.select_directory)
+
+    MaterialDialog(
+        title = Res.string.create_or_open_vault,
+        confirmButton = {
+            Button(onClick = {
                 JFileChooser().apply {
-                    dialogTitle = "Select a directory"
+                    dialogTitle = selectDirectoryText
                     fileSelectionMode = JFileChooser.DIRECTORIES_ONLY
                     isAcceptAllFileFilterUsed = false
 
@@ -110,55 +98,58 @@ public fun DirectorySelection(viewModel: MainViewModel) {
                         viewModel.inspectDirectory(selectedFile)
                     }
                 }
-            },
-            modifier = Modifier.align(Alignment.End)
-        ) {
-            Text("Select")
+            }) {
+                Text(selectDirectoryText)
+            }
         }
+    ) {
+        Text(stringResource(Res.string.storage_location_text))
     }
 }
 
 @Composable
-public fun VaultCreation(viewModel: MainViewModel) {
-    Column(modifier = Modifier.padding(16.dp)) {
-        val passwordState = remember { TextFieldState() }
-        PasswordField(passwordState)
+private fun VaultCreationDialog(viewModel: MainViewModel) {
+    val passwordState = remember { TextFieldState() }
+    val passwordConfirmationState = remember { TextFieldState() }
 
-        Spacer(modifier = Modifier.height(12.dp))
-
-        val passwordConfirmationState = remember { TextFieldState() }
-        PasswordField(passwordConfirmationState, label = Res.string.repeat_password)
-
-        Spacer(modifier = Modifier.height(24.dp))
-
-        TextButton(
-            onClick = {
-                if (passwordState.text == passwordConfirmationState.text) {
-                    viewModel.createVault(passwordState.text.toString())
+    MaterialDialog(
+        title = Res.string.set_password,
+        confirmButton = {
+            Button(
+                onClick = {
+                    if (passwordState.text == passwordConfirmationState.text) {
+                        viewModel.createVault(passwordState.text.toString())
+                    }
                 }
-            },
-            modifier = Modifier.align(Alignment.End)
-        ) {
-            Text("Create vault")
+            ) {
+                Text(stringResource(Res.string.create_vault))
+            }
+        }
+    ) {
+        Column {
+            PasswordField(passwordState, modifier = Modifier.fillMaxWidth())
+            Spacer(modifier = Modifier.height(MaterialTheme.paddings.medium))
+            PasswordField(
+                state = passwordConfirmationState,
+                label = Res.string.repeat_password,
+                modifier = Modifier.fillMaxWidth()
+            )
         }
     }
 }
 
 @Composable
-public fun VaultUnlocking(viewModel: MainViewModel) {
-    Column(modifier = Modifier.padding(16.dp)) {
-        val passwordState = remember { TextFieldState() }
-        PasswordField(passwordState)
+private fun VaultUnlockingDialog(viewModel: MainViewModel) {
+    val passwordState = remember { TextFieldState() }
 
-        Spacer(modifier = Modifier.height(24.dp))
-
-        TextButton(
-            onClick = {
-                viewModel.unlockVault(passwordState.text.toString())
-            },
-            modifier = Modifier.align(Alignment.End)
-        ) {
-            Text("Unlock vault")
+    MaterialDialog(
+        title = Res.string.confirm_vaults_password,
+        confirmButton = {
+            Button(onClick = { viewModel.unlockVault(passwordState.text.toString()) }) {
+                Text(stringResource(Res.string.unlock_vault))
+            }
         }
+    ) {
+        PasswordField(passwordState, modifier = Modifier.fillMaxWidth())
     }
 }

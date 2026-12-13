@@ -11,11 +11,7 @@
     <ID>MagicNumber:ThumbnailCacheInterceptor.kt$ThumbnailCacheInterceptor$80</ID>
     <ID>MaxLineLength:CipherFileEntity.kt$CipherFileEntity$return "CipherFileEntity(id=$id, fullName='$fullName', mimeType='$mimeType', fileSize=$fileSize, mediaDuration=$mediaDuration, mediaWidth=$mediaWidth, mediaHeight=$mediaHeight, creationTimestamp=$creationTimestamp, sha256Digest=${sha256Digest.contentToString()}, folderId=$folderId)"</ID>
     <ID>MaximumLineLength:CipherFileEntity.kt$CipherFileEntity$ </ID>
-    <ID>ModifierMissing:MainView.kt$DirectorySelection</ID>
     <ID>ModifierMissing:MainView.kt$MainView</ID>
-    <ID>ModifierMissing:MainView.kt$PasswordField</ID>
-    <ID>ModifierMissing:MainView.kt$VaultCreation</ID>
-    <ID>ModifierMissing:MainView.kt$VaultUnlocking</ID>
     <ID>ModifierMissing:SetupDialog.kt$SetupDialog</ID>
     <ID>ModifierReused:MediaView.kt$PlayPauseButton(player, innerModifier, colors = defaultIconButtonColors)</ID>
     <ID>ModifierReused:MediaView.kt$SeekBackButton(player, innerModifier, colors = defaultIconButtonColors)</ID>
@@ -25,8 +21,8 @@
     <ID>UnstableCollections:OpenSourceLicensePage.kt$List&lt;LicensedItem&gt;</ID>
     <ID>UnusedPrivateProperty:SchedulerFake.kt$SchedulerFake$i</ID>
     <ID>UseCheckOrError:VaultFactory.kt$VaultFactory$throw IllegalStateException("Vault file not found in directory.")</ID>
-    <ID>ViewModelForwarding:MainView.kt$DirectorySelection(viewModel)</ID>
-    <ID>ViewModelForwarding:MainView.kt$VaultCreation(viewModel)</ID>
-    <ID>ViewModelForwarding:MainView.kt$VaultUnlocking(viewModel)</ID>
+    <ID>ViewModelForwarding:MainView.kt$DirectorySelectionDialog(viewModel)</ID>
+    <ID>ViewModelForwarding:MainView.kt$VaultCreationDialog(viewModel)</ID>
+    <ID>ViewModelForwarding:MainView.kt$VaultUnlockingDialog(viewModel)</ID>
   </CurrentIssues>
 </SmellBaseline>

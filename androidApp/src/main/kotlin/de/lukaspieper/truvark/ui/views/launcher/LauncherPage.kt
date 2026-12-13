@@ -76,6 +76,7 @@ import de.lukaspieper.truvark.R
 import de.lukaspieper.truvark.Route
 import de.lukaspieper.truvark.SinglePaneRoute
 import de.lukaspieper.truvark.shared.generated.resources.Res
+import de.lukaspieper.truvark.shared.generated.resources.create_or_open_vault
 import de.lukaspieper.truvark.shared.generated.resources.incorrect_password
 import de.lukaspieper.truvark.ui.controls.PageIndicator
 import de.lukaspieper.truvark.ui.controls.PasswordField
@@ -266,7 +267,7 @@ private fun LauncherView(
                             )
                             Spacer(Modifier.size(ButtonDefaults.iconSpacingFor(size)))
                             Text(
-                                stringResource(R.string.create_or_open_vault),
+                                composeStringResource(Res.string.create_or_open_vault),
                                 style = ButtonDefaults.textStyleFor(size)
                             )
                         }

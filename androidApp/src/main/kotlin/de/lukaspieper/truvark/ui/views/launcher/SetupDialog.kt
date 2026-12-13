@@ -36,7 +36,11 @@ import de.lukaspieper.truvark.R
 import de.lukaspieper.truvark.data.io.DirectoryInfo
 import de.lukaspieper.truvark.domain.vault.VaultConfig
 import de.lukaspieper.truvark.shared.generated.resources.Res
+import de.lukaspieper.truvark.shared.generated.resources.create_or_open_vault
+import de.lukaspieper.truvark.shared.generated.resources.create_vault
 import de.lukaspieper.truvark.shared.generated.resources.repeat_password
+import de.lukaspieper.truvark.shared.generated.resources.set_password
+import de.lukaspieper.truvark.shared.generated.resources.storage_location_text
 import de.lukaspieper.truvark.ui.controls.MaterialDialog
 import de.lukaspieper.truvark.ui.controls.PasswordField
 import de.lukaspieper.truvark.ui.preview.PagePreviews
@@ -45,6 +49,7 @@ import de.lukaspieper.truvark.ui.views.ActivityResultContracts
 import de.lukaspieper.truvark.ui.views.launcher.LauncherViewModel.LauncherState.DirectorySelection
 import de.lukaspieper.truvark.ui.views.launcher.LauncherViewModel.LauncherState.Processing
 import de.lukaspieper.truvark.ui.views.launcher.LauncherViewModel.LauncherState.VaultCreation
+import org.jetbrains.compose.resources.stringResource as composeStringResource
 
 @Composable
 public fun SetupDialog(
@@ -53,92 +58,97 @@ public fun SetupDialog(
     inspectDirectory: (Uri) -> Unit,
     createVault: (ByteArray) -> Unit
 ) {
-    if (state == Processing) {
-        MaterialDialog(isLoadingIndicator = true, content = {})
-    } else if (state == DirectorySelection) {
-        val openDocumentTreeLauncher = rememberLauncherForActivityResult(
-            contract = ActivityResultContracts.OpenDocumentTreeWithFlags(),
-            onResult = { uri -> uri?.let { inspectDirectory(it) } }
-        )
-
-        MaterialDialog(
-            title = R.string.create_or_open_vault,
-            dismissButton = {
-                TextButton(
-                    onClick = dismissDialog,
-                ) {
-                    Text(stringResource(R.string.cancel))
-                }
-            },
-            confirmButton = {
-                Button(
-                    onClick = { openDocumentTreeLauncher.launch(null) },
-                ) {
-                    Text(stringResource(R.string.choose_vault_root_dir))
-                }
-            }
-        ) {
-            Image(
-                painter = painterResource(R.drawable.ic_vault_filesystem),
-                colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.primary),
-                contentDescription = null,
-                alignment = Alignment.CenterStart,
-                modifier = Modifier
-                    .height(200.dp)
-                    .fillMaxWidth()
+    when (state) {
+        Processing -> MaterialDialog(isLoadingIndicator = true, content = {})
+        DirectorySelection -> {
+            val openDocumentTreeLauncher = rememberLauncherForActivityResult(
+                contract = ActivityResultContracts.OpenDocumentTreeWithFlags(),
+                onResult = { uri -> uri?.let { inspectDirectory(it) } }
             )
 
-            Text(
-                text = stringResource(R.string.storage_location_text),
-                textAlign = TextAlign.Justify
-            )
-        }
-    } else if (state is VaultCreation) {
-        val passwordState = remember { TextFieldState() }
-        val passwordConfirmationState = remember { TextFieldState() }
-        var errorText by rememberSaveable { mutableStateOf<Int?>(null) }
-
-        MaterialDialog(
-            title = R.string.set_password,
-            confirmButton = {
-                Button(
-                    onClick = {
-                        if (passwordState.text != passwordConfirmationState.text) {
-                            errorText = R.string.inputs_do_not_match
-                        } else if (passwordState.text.length < VaultConfig.MIN_PASSWORD_LENGTH) {
-                            errorText = R.string.password_length
-                        } else {
-                            createVault(passwordState.text.toString().toByteArray())
-                        }
+            MaterialDialog(
+                title = Res.string.create_or_open_vault,
+                dismissButton = {
+                    TextButton(
+                        onClick = dismissDialog,
+                    ) {
+                        Text(stringResource(R.string.cancel))
                     }
-                ) {
-                    Text(stringResource(R.string.create_vault))
+                },
+                confirmButton = {
+                    Button(
+                        onClick = { openDocumentTreeLauncher.launch(null) },
+                    ) {
+                        Text(stringResource(R.string.choose_vault_root_dir))
+                    }
                 }
+            ) {
+                Image(
+                    painter = painterResource(R.drawable.ic_vault_filesystem),
+                    colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.primary),
+                    contentDescription = null,
+                    alignment = Alignment.CenterStart,
+                    modifier = Modifier
+                        .height(200.dp)
+                        .fillMaxWidth()
+                )
+
+                Text(
+                    text = composeStringResource(Res.string.storage_location_text),
+                    textAlign = TextAlign.Justify
+                )
             }
-        ) {
-            Text(
-                text = stringResource(R.string.setup_password_text),
-                textAlign = TextAlign.Justify
-            )
-
-            PasswordField(
-                state = passwordState,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 12.dp)
-            )
-
-            PasswordField(
-                state = passwordConfirmationState,
-                label = Res.string.repeat_password,
-                modifier = Modifier.fillMaxWidth()
-            )
-
-            Text(
-                text = if (errorText != null) stringResource(errorText!!, VaultConfig.MIN_PASSWORD_LENGTH) else "",
-                color = MaterialTheme.colorScheme.error,
-            )
         }
+
+        is VaultCreation -> {
+            val passwordState = remember { TextFieldState() }
+            val passwordConfirmationState = remember { TextFieldState() }
+            var errorText by rememberSaveable { mutableStateOf<Int?>(null) }
+
+            MaterialDialog(
+                title = Res.string.set_password,
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            if (passwordState.text != passwordConfirmationState.text) {
+                                errorText = R.string.inputs_do_not_match
+                            } else if (passwordState.text.length < VaultConfig.MIN_PASSWORD_LENGTH) {
+                                errorText = R.string.password_length
+                            } else {
+                                createVault(passwordState.text.toString().toByteArray())
+                            }
+                        }
+                    ) {
+                        Text(composeStringResource(Res.string.create_vault))
+                    }
+                }
+            ) {
+                Text(
+                    text = stringResource(R.string.setup_password_text),
+                    textAlign = TextAlign.Justify
+                )
+
+                PasswordField(
+                    state = passwordState,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 12.dp)
+                )
+
+                PasswordField(
+                    state = passwordConfirmationState,
+                    label = Res.string.repeat_password,
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Text(
+                    text = if (errorText != null) stringResource(errorText!!, VaultConfig.MIN_PASSWORD_LENGTH) else "",
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
+        }
+
+        else -> Unit
     }
 }
 

@@ -7,6 +7,17 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <string name="enter_password">Passwort eingeben</string>
     <string name="repeat_password">Passwort wiederholen</string>
     <string name="confirm_vaults_password">Passwort des Tresors bestätigen</string>
+    <string name="create_or_open_vault">Tresor erstellen oder öffnen</string>
+    <string name="set_password">Passwort festlegen</string>
+    <string name="storage_location_text">Um einen neuen Tresor zu erstellen, wähle einen leeren Ordner auf Deinem Gerät oder einer SD-Karte. Wenn Du einen bestehenden Tresor öffnen möchtest, wähle den bestehenden Ordner aus.</string>
+    <string name="select_directory">Verzeichnis auswählen</string>
+    <string name="create_vault">Tresor erstellen</string>
+    <string name="unlock_vault">Tresor entsperren</string>
+    <string name="browser_options_title">Ansicht</string>
+    <string name="encrypt_files">Dateien verschlüsseln</string>
+    <string name="create_new_folder">Neuen Ordner erstellen</string>
+    <string name="rename_folder">Ordner umbenennen</string>
+    <string name="confirm_deletion">Löschen bestätigen</string>
     <string name="incorrect_password">Das Passwort ist falsch.</string>
     <string name="error_unlocking_vault">Der Tresor konnte nicht entsperrt werden.</string>
     <string name="biometric_unlocking_failed">Biometrisches Entsperren fehlgeschlagen! Bitte Passwort verwenden.</string>

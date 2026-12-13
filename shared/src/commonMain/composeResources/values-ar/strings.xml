@@ -7,6 +7,15 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <string name="enter_password">أدخل كلمة المرور</string>
     <string name="repeat_password">أعد إدخال كلمة المرور</string>
     <string name="confirm_vaults_password">تأكيد كلمة مرور الخزنة</string>
+    <string name="create_or_open_vault">إنشاء أو فتح خزنة</string>
+    <string name="set_password">تعيين كلمة المرور</string>
+    <string name="create_new_folder">إنشاء مجلد جديد</string>
+    <string name="confirm_deletion">تأكيد الحذف</string>
+    <string name="rename_folder">إعادة تسمية المجلد</string>
+    <string name="encrypt_files">تشفير الملفات</string>
+    <string name="storage_location_text">لإنشاء خزنة جديدة، اختر مجلداً فارغاً على جهازك أو بطاقة SD. لفتح خزنة موجودة، اختر مجلداً موجوداً.</string>
+    <string name="select_directory">اختر المجلد</string>
+    <string name="create_vault">إنشاء خزنة</string>
     <string name="incorrect_password">كلمة المرور غير صحيحة.</string>
     <string name="error_unlocking_vault">تعذر فتح الخزنة.</string>
     <string name="biometric_unlocking_failed">فشل فتح القفل بالبصمة! الرجاء استخدام كلمة المرور لفتح الخزنة.</string>

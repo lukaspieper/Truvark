@@ -7,6 +7,17 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <string name="enter_password">Enter password</string>
     <string name="repeat_password">Repeat password</string>
     <string name="confirm_vaults_password">Confirm vault's password</string>
+    <string name="create_or_open_vault">Create or open vault</string>
+    <string name="set_password">Set password</string>
+    <string name="storage_location_text">To create a new vault, select an empty folder on your device or SD card. To open an existing vault, select an existing folder.</string>
+    <string name="select_directory">Select directory</string>
+    <string name="create_vault">Create vault</string>
+    <string name="unlock_vault">Unlock vault</string>
+    <string name="browser_options_title">View</string>
+    <string name="encrypt_files">Encrypt files</string>
+    <string name="create_new_folder">Create new folder</string>
+    <string name="rename_folder">Rename folder</string>
+    <string name="confirm_deletion">Confirm deletion</string>
     <string name="incorrect_password">The password is incorrect.</string>
     <string name="error_unlocking_vault">Vault could not be unlocked.</string>
     <string name="biometric_unlocking_failed">Biometric unlock failed! Please use your password to unlock the vault.</string>

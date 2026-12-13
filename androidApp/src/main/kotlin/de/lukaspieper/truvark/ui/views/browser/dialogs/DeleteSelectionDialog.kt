@@ -15,6 +15,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import de.lukaspieper.truvark.R
+import de.lukaspieper.truvark.shared.generated.resources.Res
+import de.lukaspieper.truvark.shared.generated.resources.confirm_deletion
 import de.lukaspieper.truvark.ui.controls.MaterialDialog
 import de.lukaspieper.truvark.ui.preview.PagePreviews
 import de.lukaspieper.truvark.ui.preview.PreviewHost
@@ -28,7 +30,7 @@ public fun DeleteSelectionDialog(
     MaterialDialog(
         modifier = modifier,
         onDismissRequest = { hideDialog() },
-        title = R.string.confirm_deletion,
+        title = Res.string.confirm_deletion,
         confirmButton = {
             Button(
                 onClick = {
