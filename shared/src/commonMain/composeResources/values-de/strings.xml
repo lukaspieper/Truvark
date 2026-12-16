@@ -14,6 +14,14 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <string name="create_vault">Tresor erstellen</string>
     <string name="unlock_vault">Tresor entsperren</string>
     <string name="browser_options_title">Ansicht</string>
+    <string name="browser_options_layout">Layout</string>
+    <string name="browser_list_view">Liste</string>
+    <string name="browser_grid_view">Raster</string>
+    <string name="browser_options_sort_by">Sortieren nach</string>
+    <string name="browser_sort_name">Name</string>
+    <string name="browser_sort_creation_timestamp">Hinzugefügt am</string>
+    <string name="browser_sort_ascending">Aufsteigend</string>
+    <string name="browser_sort_descending">Absteigend</string>
     <string name="encrypt_files">Dateien verschlüsseln</string>
     <string name="create_new_folder">Neuen Ordner erstellen</string>
     <string name="rename_folder">Ordner umbenennen</string>

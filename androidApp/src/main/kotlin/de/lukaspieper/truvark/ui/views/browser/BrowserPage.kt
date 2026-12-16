@@ -28,6 +28,7 @@ import de.lukaspieper.truvark.ListPaneRoute
 import de.lukaspieper.truvark.R
 import de.lukaspieper.truvark.Route
 import de.lukaspieper.truvark.SinglePaneRoute
+import de.lukaspieper.truvark.domain.browser.BrowserLayout
 import de.lukaspieper.truvark.domain.entities.CipherFileEntity
 import de.lukaspieper.truvark.domain.entities.CipherFolderEntity
 import de.lukaspieper.truvark.ui.controls.SafeDrawingScaffold

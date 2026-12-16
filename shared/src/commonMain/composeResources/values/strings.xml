@@ -14,6 +14,14 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <string name="create_vault">Create vault</string>
     <string name="unlock_vault">Unlock vault</string>
     <string name="browser_options_title">View</string>
+    <string name="browser_options_layout">Layout</string>
+    <string name="browser_list_view">List</string>
+    <string name="browser_grid_view">Grid</string>
+    <string name="browser_options_sort_by">Sort by</string>
+    <string name="browser_sort_name">Name</string>
+    <string name="browser_sort_creation_timestamp">Date added</string>
+    <string name="browser_sort_ascending">Ascending</string>
+    <string name="browser_sort_descending">Descending</string>
     <string name="encrypt_files">Encrypt files</string>
     <string name="create_new_folder">Create new folder</string>
     <string name="rename_folder">Rename folder</string>

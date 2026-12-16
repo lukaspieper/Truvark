@@ -21,6 +21,10 @@ import de.lukaspieper.truvark.R
 import de.lukaspieper.truvark.data.io.AndroidFileSystem
 import de.lukaspieper.truvark.data.io.FileInfo
 import de.lukaspieper.truvark.data.preferences.PersistentPreferences
+import de.lukaspieper.truvark.domain.browser.BrowserLayout
+import de.lukaspieper.truvark.domain.browser.BrowserSortCriterion
+import de.lukaspieper.truvark.domain.browser.BrowserSortDirection
+import de.lukaspieper.truvark.domain.browser.BrowserSortState
 import de.lukaspieper.truvark.domain.entities.CipherFileEntity
 import de.lukaspieper.truvark.domain.entities.CipherFolderEntity
 import de.lukaspieper.truvark.domain.vault.Vault

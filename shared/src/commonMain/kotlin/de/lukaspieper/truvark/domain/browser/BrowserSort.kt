@@ -4,50 +4,52 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-package de.lukaspieper.truvark.ui.views.browser
+package de.lukaspieper.truvark.domain.browser
 
-import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.vector.ImageVector
-import de.lukaspieper.truvark.R
 import de.lukaspieper.truvark.domain.entities.CipherFileEntity
 import de.lukaspieper.truvark.domain.entities.CipherFolderEntity
+import de.lukaspieper.truvark.shared.generated.resources.Res
+import de.lukaspieper.truvark.shared.generated.resources.browser_sort_creation_timestamp
+import de.lukaspieper.truvark.shared.generated.resources.browser_sort_name
 import de.lukaspieper.truvark.ui.icons.MaterialSymbols
+import org.jetbrains.compose.resources.StringResource
 
-internal enum class BrowserSortCriterion(
-    @StringRes val label: Int,
-    val icon: ImageVector,
-    val folderComparator: Comparator<CipherFolderEntity>,
-    val fileComparator: Comparator<CipherFileEntity>,
+public enum class BrowserSortCriterion(
+    public val label: StringResource,
+    public val icon: ImageVector,
+    public val folderComparator: Comparator<CipherFolderEntity>,
+    public val fileComparator: Comparator<CipherFileEntity>,
 ) {
     NAME(
-        label = R.string.browser_sort_name,
+        label = Res.string.browser_sort_name,
         icon = MaterialSymbols.TextFields,
         folderComparator = compareByName(CipherFolderEntity::displayName),
         fileComparator = compareByName(CipherFileEntity::fullName),
     ),
     CREATION_TIMESTAMP(
-        label = R.string.browser_sort_creation_timestamp,
+        label = Res.string.browser_sort_creation_timestamp,
         icon = MaterialSymbols.CalendarToday,
         folderComparator = compareBy(CipherFolderEntity::creationTimestamp),
         fileComparator = compareBy(CipherFileEntity::creationTimestamp),
     ),
 }
 
-internal enum class BrowserSortDirection {
+public enum class BrowserSortDirection {
     ASCENDING,
     DESCENDING
 }
 
 @Immutable
-internal data class BrowserSortState(
-    val criterion: BrowserSortCriterion = BrowserSortCriterion.CREATION_TIMESTAMP,
-    val direction: BrowserSortDirection = BrowserSortDirection.DESCENDING,
+public data class BrowserSortState(
+    public val criterion: BrowserSortCriterion = BrowserSortCriterion.CREATION_TIMESTAMP,
+    public val direction: BrowserSortDirection = BrowserSortDirection.DESCENDING,
 ) {
-    internal val folderComparator: Comparator<CipherFolderEntity>
+    public val folderComparator: Comparator<CipherFolderEntity>
         get() = this.criterion.folderComparator.withDirection(direction)
 
-    internal val fileComparator: Comparator<CipherFileEntity>
+    public val fileComparator: Comparator<CipherFileEntity>
         get() = this.criterion.fileComparator.withDirection(direction)
 }
 

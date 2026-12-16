@@ -8,10 +8,10 @@ package de.lukaspieper.truvark.ui.views.browser.dialogs
 
 import android.net.Uri
 import androidx.compose.runtime.Composable
-import de.lukaspieper.truvark.ui.views.browser.BrowserLayout
-import de.lukaspieper.truvark.ui.views.browser.BrowserSortCriterion
-import de.lukaspieper.truvark.ui.views.browser.BrowserSortDirection
-import de.lukaspieper.truvark.ui.views.browser.BrowserSortState
+import de.lukaspieper.truvark.domain.browser.BrowserLayout
+import de.lukaspieper.truvark.domain.browser.BrowserSortCriterion
+import de.lukaspieper.truvark.domain.browser.BrowserSortDirection
+import de.lukaspieper.truvark.domain.browser.BrowserSortState
 
 internal enum class BrowserDialogs {
     NONE,

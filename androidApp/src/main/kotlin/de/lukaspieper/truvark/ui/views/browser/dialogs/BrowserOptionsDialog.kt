@@ -37,22 +37,25 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import de.lukaspieper.truvark.R
+import de.lukaspieper.truvark.domain.browser.BrowserLayout
+import de.lukaspieper.truvark.domain.browser.BrowserSortCriterion
+import de.lukaspieper.truvark.domain.browser.BrowserSortDirection
+import de.lukaspieper.truvark.domain.browser.BrowserSortState
 import de.lukaspieper.truvark.shared.generated.resources.Res
+import de.lukaspieper.truvark.shared.generated.resources.browser_options_layout
+import de.lukaspieper.truvark.shared.generated.resources.browser_options_sort_by
 import de.lukaspieper.truvark.shared.generated.resources.browser_options_title
+import de.lukaspieper.truvark.shared.generated.resources.browser_sort_ascending
+import de.lukaspieper.truvark.shared.generated.resources.browser_sort_descending
 import de.lukaspieper.truvark.ui.controls.MaterialDialog
 import de.lukaspieper.truvark.ui.controls.SingleLineText
 import de.lukaspieper.truvark.ui.icons.MaterialSymbols
 import de.lukaspieper.truvark.ui.preview.PagePreviews
 import de.lukaspieper.truvark.ui.preview.PreviewHost
 import de.lukaspieper.truvark.ui.theme.paddings
-import de.lukaspieper.truvark.ui.views.browser.BrowserLayout
-import de.lukaspieper.truvark.ui.views.browser.BrowserSortCriterion
-import de.lukaspieper.truvark.ui.views.browser.BrowserSortDirection
-import de.lukaspieper.truvark.ui.views.browser.BrowserSortState
 import de.lukaspieper.truvark.ui.views.settings.SettingsSection
+import org.jetbrains.compose.resources.stringResource as sharedStringResource
 
 @Composable
 internal fun BrowserOptionsDialog(
@@ -78,7 +81,7 @@ internal fun BrowserOptionsDialog(
         },
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.paddings.extraLarge)) {
-            SettingsSection(title = stringResource(R.string.browser_options_layout)) {
+            SettingsSection(title = sharedStringResource(Res.string.browser_options_layout)) {
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
                     modifier = Modifier.fillMaxWidth(),
@@ -104,14 +107,14 @@ internal fun BrowserOptionsDialog(
 
                             if (isSelected) {
                                 Spacer(Modifier.size(ToggleButtonDefaults.IconSpacing))
-                                SingleLineText(text = stringResource(option.label))
+                                SingleLineText(text = sharedStringResource(option.label))
                             }
                         }
                     }
                 }
             }
 
-            SettingsSection(title = stringResource(R.string.browser_options_sort_by)) {
+            SettingsSection(title = sharedStringResource(Res.string.browser_options_sort_by)) {
                 Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.paddings.medium)) {
                     BrowserSortSplitButton(criterion = sortState.criterion, updateSortCriterion = updateSortCriterion)
                     BrowserSortDirectionButtonGroup(
@@ -159,7 +162,7 @@ private fun BrowserSortSplitButton(
                     )
                     Spacer(Modifier.size(ButtonDefaults.iconSpacingFor(size)))
                     SingleLineText(
-                        text = stringResource(criterion.label),
+                        text = sharedStringResource(criterion.label),
                         modifier = Modifier.weight(1f),
                         style = ButtonDefaults.textStyleFor(size),
                     )
@@ -193,7 +196,7 @@ private fun BrowserSortSplitButton(
         ) {
             BrowserSortCriterion.entries.forEach { option ->
                 DropdownMenuItem(
-                    text = { Text(stringResource(option.label)) },
+                    text = { Text(sharedStringResource(option.label)) },
                     onClick = {
                         updateSortCriterion(option)
                         isSortCriterionMenuExpanded = false
@@ -246,7 +249,7 @@ private fun BrowserSortDirectionButtonGroup(
 
             if (direction == BrowserSortDirection.ASCENDING) {
                 Spacer(Modifier.size(ToggleButtonDefaults.IconSpacing))
-                SingleLineText(stringResource(R.string.browser_sort_ascending))
+                SingleLineText(sharedStringResource(Res.string.browser_sort_ascending))
             }
         }
         ToggleButton(
@@ -259,7 +262,7 @@ private fun BrowserSortDirectionButtonGroup(
 
             if (direction == BrowserSortDirection.DESCENDING) {
                 Spacer(Modifier.size(ToggleButtonDefaults.IconSpacing))
-                SingleLineText(stringResource(R.string.browser_sort_descending))
+                SingleLineText(sharedStringResource(Res.string.browser_sort_descending))
             }
         }
     }
