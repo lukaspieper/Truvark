@@ -9,6 +9,7 @@
 package de.lukaspieper.truvark.domain.entities
 
 import de.lukaspieper.truvark.data.serialization.UuidByteArraySerializer
+import de.lukaspieper.truvark.domain.Indexable
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.UseSerializers
 import kotlinx.serialization.protobuf.ProtoNumber
@@ -18,7 +19,7 @@ import kotlin.uuid.Uuid
 @Serializable
 public data class CipherFolderEntity(
     @ProtoNumber(1)
-    public val id: Uuid,
+    public override val id: Uuid,
 
     @ProtoNumber(2)
     public val displayName: String,
@@ -28,7 +29,7 @@ public data class CipherFolderEntity(
 
     @ProtoNumber(4)
     public val creationTimestamp: Instant
-) {
+) : Indexable {
     init {
         require(displayName.isNotBlank())
     }

@@ -9,6 +9,7 @@
 package de.lukaspieper.truvark.domain.entities
 
 import de.lukaspieper.truvark.data.serialization.UuidByteArraySerializer
+import de.lukaspieper.truvark.domain.Indexable
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
 import kotlinx.serialization.UseSerializers
@@ -21,7 +22,7 @@ import kotlin.uuid.Uuid
 @ConsistentCopyVisibility
 public data class CipherFileEntity private constructor(
     @ProtoNumber(1)
-    public val id: Uuid,
+    public override val id: Uuid,
 
     @ProtoNumber(2)
     public val fullName: String,
@@ -43,7 +44,7 @@ public data class CipherFileEntity private constructor(
 
     @ProtoNumber(9)
     public val mediaHeight: Int? = null
-) {
+) : Indexable {
     @ProtoNumber(7)
     public lateinit var sha256Digest: ByteArray
 

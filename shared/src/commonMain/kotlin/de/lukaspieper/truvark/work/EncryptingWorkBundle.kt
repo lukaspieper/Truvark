@@ -25,7 +25,7 @@ internal class EncryptingWorkBundle(
     private val vault: Vault,
     private val sources: List<Pair<() -> FileInfo, Instant>>,
     private val destination: CipherFolderEntity,
-    private val destinationIndexHandler: IndexHandler<CipherFileEntity>,
+    private val destinationIndexHandler: IndexHandler.FileIndexHandler,
     private val deleteSources: Boolean,
 ) : WorkBundle() {
     override val size: Int = sources.size

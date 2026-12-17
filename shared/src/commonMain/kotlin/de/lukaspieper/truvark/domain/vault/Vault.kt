@@ -106,8 +106,7 @@ public class Vault internal constructor(
     public suspend fun renameFolder(folder: CipherFolderEntity, displayName: String) {
         if (folder.displayName == displayName) return
 
-        val updatedFolder = folder.copy(displayName = displayName)
-        folderIndexHandler.updateItem(folder, updatedFolder)
+        val updatedFolder = folderIndexHandler.updateItem(folder) { it.copy(displayName = displayName) }
 
         logcat(LogPriority.INFO) { "Folder (${updatedFolder.id}) updated" }
     }

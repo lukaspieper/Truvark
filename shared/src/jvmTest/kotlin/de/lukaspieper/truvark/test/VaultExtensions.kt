@@ -34,10 +34,7 @@ internal interface VaultExtensions {
             displayName != null -> {
                 val indexHandler = IndexHandler.FolderIndexHandler(vaultStreamingAead, fileSystem, config)
 
-                val updatedFolder = folder.copy(displayName = displayName)
-                indexHandler.updateItem(folder, updatedFolder)
-
-                updatedFolder
+                indexHandler.updateItem(folder) { it.copy(displayName = displayName) }
             }
 
             else -> folder

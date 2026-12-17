@@ -31,13 +31,12 @@ internal class RelocatingWorkBundle(
     }
 
     private suspend fun relocateFolder(folder: CipherFolderEntity) {
-        val updatedFolder = folder.copy(parentFolderId = destination.id)
-        folderIndexHandler.updateItem(folder, updatedFolder)
+        folderIndexHandler.updateItem(folder) { it.copy(parentFolderId = destination.id) }
     }
 
     internal suspend fun relocateFile(file: CipherFileEntity, destinationFolder: CipherFolderEntity) {
         // TODO: Previous implementation had recovery steps. However not sure how to construct a test for it.
-        sourceFileIndexHandler.deleteItems(file)
+        sourceFileIndexHandler.deleteItem(file)
 
         fileSystem.relocateFileIntoCipherDirectory(file.id, file.folderId, destinationFolder.id)
 

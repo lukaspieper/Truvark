@@ -38,7 +38,7 @@ internal class DeletingWorkBundle(
     }
 
     private suspend fun deleteFolder(cipherFolderEntity: CipherFolderEntity) {
-        folderIndexHandler.deleteItems(cipherFolderEntity)
+        folderIndexHandler.deleteItem(cipherFolderEntity)
 
         vault.fileSystem.findFileIndexFileOrNull(cipherFolderEntity.id)?.let { fileIndexFile ->
             vault.fileSystem.delete(fileIndexFile)
@@ -47,7 +47,7 @@ internal class DeletingWorkBundle(
     }
 
     private suspend fun deleteFile(file: CipherFileEntity) {
-        fileIndexHandler.deleteItems(file)
+        fileIndexHandler.deleteItem(file)
         vault.fileSystem.deleteFileFromCipherDirectory(file.folderId, file.id)
     }
 }

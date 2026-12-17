@@ -32,7 +32,7 @@ import java.io.OutputStream
  * There should be only one instance of an [IndexHandler] per index file to avoid concurrent writes and to enable
  * observation of changes via [items].
  */
-internal abstract class IndexHandler<T>(
+internal abstract class IndexHandler<T : Indexable>(
     private val streamingAead: StreamingAead,
     private val associatedData: ByteArray,
     private val serializer: KSerializer<T>
@@ -57,39 +57,53 @@ internal abstract class IndexHandler<T>(
 
     protected abstract suspend fun readIndexFileOrNull(): InputStream?
     protected abstract suspend fun writeIndexFile(): OutputStream
-    protected abstract fun processPostDeserialization(items: List<T>)
+    protected open fun processPostDeserialization(items: List<T>): Unit = Unit
 
     internal suspend fun addItems(vararg items: T) {
         mutex.withLock {
-            val updatedItems = _items.value + items
-            writeItems(updatedItems)
-            _items.value = updatedItems
+            commitItems(_items.value + items)
         }
     }
 
-    internal suspend fun updateItem(oldItem: T, newItem: T) {
+    internal suspend fun updateItem(item: T, transform: (T) -> T): T {
+        return mutex.withLock {
+            val currentItems = _items.value
+
+            val index = currentItems.indexOfFirst { it.id == item.id }
+            if (index < 0) throw NoSuchElementException("Item with ID ${item.id} not found")
+
+            val currentItem = currentItems[index]
+            val updatedItem = transform(currentItem)
+            check(updatedItem.id == item.id) { "An indexed item must not change its ID" }
+
+            if (updatedItem != currentItem) {
+                val updatedItems = currentItems.toMutableList().apply { set(index, updatedItem) }
+                commitItems(updatedItems)
+            }
+
+            updatedItem
+        }
+    }
+
+    internal suspend fun deleteItem(item: T) {
         mutex.withLock {
-            val updatedItems = _items.value.map { if (it == oldItem) newItem else it }
-            writeItems(updatedItems)
-            _items.value = updatedItems
+            val currentItems = _items.value
+            val updatedItems = currentItems.filterNot { it.id == item.id }
+
+            if (updatedItems.size != currentItems.size) {
+                commitItems(updatedItems)
+            }
         }
     }
 
-    internal suspend fun deleteItems(vararg items: T) {
-        mutex.withLock {
-            val updatedItems = _items.value - items.toSet()
-            writeItems(updatedItems)
-            _items.value = updatedItems
-        }
-    }
-
-    private suspend fun writeItems(items: List<T>) {
+    private suspend fun commitItems(items: List<T>) {
         streamingAead.newEncryptingStream(writeIndexFile(), associatedData).use { encryptingStream ->
             val bytes = ProtoBuf.encodeToByteArray(ListSerializer(serializer), items)
             encryptingStream.write(bytes)
         }
 
         logcat(LogPriority.DEBUG) { "Write to index file completed." }
+        _items.value = items
     }
 
     internal class FolderIndexHandler(
@@ -107,10 +121,6 @@ internal abstract class IndexHandler<T>(
 
         override suspend fun writeIndexFile(): OutputStream {
             return vaultFileSystem.openOutputStream(vaultFileSystem.folderIndexFile)
-        }
-
-        override fun processPostDeserialization(items: List<CipherFolderEntity>) {
-            // No additional processing needed.
         }
     }
 
