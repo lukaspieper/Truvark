@@ -55,7 +55,7 @@ internal class DecryptingWorkBundle(
      */
     private suspend fun findOrCreateDecryptionDestinationDirectory(folder: CipherFolderEntity): DirectoryInfo {
         return when {
-            folder.id == vault.rootFolder.id -> vault.fileSystem.decryptionRootDirectory
+            folder.id == Vault.ROOT_FOLDER_ID -> vault.fileSystem.decryptionRootDirectory
             else -> {
                 val parentFolder = vault.findCipherFolderEntity(folder.parentFolderId)
                 val directory = findOrCreateDecryptionDestinationDirectory(parentFolder)

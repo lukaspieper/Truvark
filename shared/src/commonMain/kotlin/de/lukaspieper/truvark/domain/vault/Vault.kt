@@ -49,26 +49,21 @@ public class Vault internal constructor(
     public val name: String
         get() = config.name
 
-    public val rootFolder: CipherFolderEntity
-        get() = CipherFolderEntity(
-            id = Uuid.NIL,
-            displayName = name,
-            parentFolderId = Uuid.NIL,
-            creationTimestamp = Instant.DISTANT_PAST
-        )
-
     @Throws(NoSuchElementException::class)
     public fun findCipherFolderEntity(folderId: Uuid): CipherFolderEntity {
         return when (folderId) {
-            Uuid.NIL -> rootFolder
+            ROOT_FOLDER_ID -> CipherFolderEntity(
+                id = ROOT_FOLDER_ID,
+                displayName = name,
+                parentFolderId = ROOT_FOLDER_ID,
+                creationTimestamp = Instant.DISTANT_PAST
+            )
+
             else -> folderIndexHandler.items.value.firstOrNull { it.id == folderId }
                 ?: throw NoSuchElementException("Folder with ID $folderId not found")
         }
     }
 
-    /**
-     * Returns a flow containing the subfolders of the given [folder]. Use [rootFolder] to get the root level folders.
-     */
     public fun findCipherFolderEntitySubfolders(folder: CipherFolderEntity): Flow<List<CipherFolderEntity>> {
         return folderIndexHandler.items.map { list ->
             list.filter { folderEntity -> folderEntity.parentFolderId == folder.id }
@@ -77,7 +72,7 @@ public class Vault internal constructor(
     }
 
     public fun findCipherFileEntitiesForFolder(folder: CipherFolderEntity): Flow<List<CipherFileEntity>> {
-        if (folder.id == Uuid.NIL) {
+        if (folder.id == ROOT_FOLDER_ID) {
             return emptyFlow()
         }
 
@@ -308,5 +303,9 @@ public class Vault internal constructor(
                 folder = findCipherFolderEntity(folderId)
             )
         }
+    }
+
+    public companion object {
+        public val ROOT_FOLDER_ID: Uuid = Uuid.NIL
     }
 }

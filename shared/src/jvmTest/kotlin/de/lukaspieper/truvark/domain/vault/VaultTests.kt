@@ -20,8 +20,25 @@ import org.junit.jupiter.api.assertDoesNotThrow
 import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.ArgumentsSource
+import kotlin.time.Instant
 
 class VaultTests : TestContext() {
+
+    @Nested
+    inner class FindCipherFolderEntity {
+
+        @Test
+        fun `findCipherFolderEntity returns root folder`() {
+            // Act
+            val rootFolder = vault.findCipherFolderEntity(Vault.ROOT_FOLDER_ID)
+
+            // Assert
+            assertEquals(Vault.ROOT_FOLDER_ID, rootFolder.id)
+            assertEquals(Vault.ROOT_FOLDER_ID, rootFolder.parentFolderId)
+            assertEquals(vault.name, rootFolder.displayName)
+            assertEquals(Instant.DISTANT_PAST, rootFolder.creationTimestamp)
+        }
+    }
 
     @Nested
     inner class FindCipherFolderEntitySubfolders {
@@ -34,9 +51,10 @@ class VaultTests : TestContext() {
             // Arrange
             val createdFolders = vault.createRandomCipherFolderEntities(amountOfFolders)
             reloadVault()
+            val rootFolder = vault.findCipherFolderEntity(Vault.ROOT_FOLDER_ID)
 
             // Act
-            val rootFolders = vault.findCipherFolderEntitySubfolders(vault.rootFolder).first()
+            val rootFolders = vault.findCipherFolderEntitySubfolders(rootFolder).first()
 
             // Assert
             assertEquals(createdFolders.sortedBy { it.id }, rootFolders.sortedBy { it.id })
@@ -93,6 +111,7 @@ class VaultTests : TestContext() {
             // Assert
             reloadVault()
             assertEquals(updatedName, vault.name)
+            assertEquals(updatedName, vault.findCipherFolderEntity(Vault.ROOT_FOLDER_ID).displayName)
         }
 
         @Test
@@ -151,7 +170,7 @@ class VaultTests : TestContext() {
         @ArgumentsSource(DisplayNameProvider::class)
         suspend fun `renameFolder with unchanged folder name does not fail`(displayName: String) {
             // Arrange
-            val folder = vault.createFolder(displayName, vault.rootFolder)
+            val folder = vault.createFolder(displayName, vault.findCipherFolderEntity(Vault.ROOT_FOLDER_ID))
 
             // Act, Assert
             assertDoesNotThrow {

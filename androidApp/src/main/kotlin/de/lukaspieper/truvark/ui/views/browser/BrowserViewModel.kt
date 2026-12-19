@@ -55,11 +55,13 @@ public class BrowserViewModel(
     private val preferences: PersistentPreferences,
     public val imageLoader: ImageLoader,
 ) : ViewModel() {
-    private val backstack = mutableStateListOf(FolderHierarchyLevel(vault.rootFolder))
     private var updateFolderHierarchyLevelJob: Job
-
+    private val backstack = mutableStateListOf(
+        FolderHierarchyLevel(vault.findCipherFolderEntity(Vault.ROOT_FOLDER_ID))
+    )
     private val currentFolderHierarchyLevel: FolderHierarchyLevel by derivedStateOf { backstack.last() }
-    public val isRootLevel: Boolean by derivedStateOf { currentFolderHierarchyLevel.folder.id == vault.rootFolder.id }
+
+    public val isRootLevel: Boolean by derivedStateOf { currentFolderHierarchyLevel.folder.id == Vault.ROOT_FOLDER_ID }
     public val layout: Flow<BrowserLayout> = preferences.isListLayout.map { isListLayout ->
         if (isListLayout) BrowserLayout.LIST else BrowserLayout.GRID
     }
@@ -175,7 +177,7 @@ public class BrowserViewModel(
     public fun checkForVaultNameUpdates() {
         if (isRootLevel && currentFolderHierarchyLevel.folder.displayName != vault.name) {
             updatePeekOfStack {
-                currentFolderHierarchyLevel.copy(folder = vault.rootFolder)
+                currentFolderHierarchyLevel.copy(folder = vault.findCipherFolderEntity(Vault.ROOT_FOLDER_ID))
             }
         }
     }

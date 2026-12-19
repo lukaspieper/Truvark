@@ -25,7 +25,7 @@ internal interface VaultExtensions {
         get() = runBlocking { fileSystem.findOrCreateDirectory(vaultDirectoryInfo, "files") } // Constant is private
 
     suspend fun Vault.createRandomCipherFolderEntity(
-        parentFolder: CipherFolderEntity = rootFolder,
+        parentFolder: CipherFolderEntity = findCipherFolderEntity(Vault.ROOT_FOLDER_ID),
         displayName: String? = null
     ): CipherFolderEntity {
         val folder = createRandomCipherFolderEntities(1, parentFolder).single()
@@ -43,7 +43,7 @@ internal interface VaultExtensions {
 
     suspend fun Vault.createRandomCipherFolderEntities(
         amount: Int,
-        parentFolder: CipherFolderEntity = rootFolder
+        parentFolder: CipherFolderEntity = findCipherFolderEntity(Vault.ROOT_FOLDER_ID)
     ): List<CipherFolderEntity> {
         val indexHandler = IndexHandler.FolderIndexHandler(vaultStreamingAead, fileSystem, config)
 

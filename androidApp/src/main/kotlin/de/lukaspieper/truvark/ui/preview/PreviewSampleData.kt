@@ -8,6 +8,7 @@ package de.lukaspieper.truvark.ui.preview
 
 import de.lukaspieper.truvark.domain.entities.CipherFileEntity
 import de.lukaspieper.truvark.domain.entities.CipherFolderEntity
+import de.lukaspieper.truvark.domain.vault.Vault
 import de.lukaspieper.truvark.ui.views.browser.BrowserViewModel
 import kotlin.random.Random
 import kotlin.time.Clock
@@ -25,7 +26,7 @@ public object PreviewSampleData {
         CipherFolderEntity(
             id = index.toPreviewUuid(),
             displayName = "Personal Folder $index",
-            parentFolderId = Uuid.NIL,
+            parentFolderId = Vault.ROOT_FOLDER_ID,
             creationTimestamp = Clock.System.now()
         )
     }
@@ -40,7 +41,7 @@ public object PreviewSampleData {
             mimeType = "application/octet-stream",
             fileSize = Random.nextLong(100, 5_000_000),
             creationTimestamp = Clock.System.now(),
-            folderId = Uuid.NIL, // Usually files cannot be in the root folder.
+            folderId = Vault.ROOT_FOLDER_ID, // Usually files cannot be in the root folder.
             mediaDuration = if (hasMediaDuration) Random.nextInt(1, 900).seconds else null,
             mediaWidth = if (hasMediaDimensions) Random.nextInt(480, 1920) else null,
             mediaHeight = if (hasMediaDimensions) Random.nextInt(480, 1920) else null
@@ -51,9 +52,9 @@ public object PreviewSampleData {
 
     public val folderHierarchyLevel: BrowserViewModel.FolderHierarchyLevel = BrowserViewModel.FolderHierarchyLevel(
         folder = CipherFolderEntity(
-            id = Uuid.NIL, // Root folder.
+            id = Vault.ROOT_FOLDER_ID,
             displayName = "Vault",
-            parentFolderId = Uuid.NIL,
+            parentFolderId = Vault.ROOT_FOLDER_ID,
             creationTimestamp = Clock.System.now()
         ),
         folders = cipherFolderEntities,

@@ -112,18 +112,14 @@ class ScheduleRelocationTests : TestContext() {
             // Arrange
             val parentFolder = vault.createRandomCipherFolderEntity()
             val folderToRelocate = vault.createRandomCipherFolderEntity(parentFolder)
+            val rootFolder = vault.findCipherFolderEntity(Vault.ROOT_FOLDER_ID)
 
             // Act
-            vault.scheduleRelocation(
-                SchedulerFake.EmptyProperties,
-                vault.rootFolder,
-                emptySet(),
-                setOf(folderToRelocate)
-            )
+            vault.scheduleRelocation(SchedulerFake.EmptyProperties, rootFolder, emptySet(), setOf(folderToRelocate))
 
             // Assert
             val updatedFolderToRelocate = vault.findCipherFolderEntity(folderToRelocate.id)
-            val destinationSubfolders = vault.findCipherFolderEntitySubfolders(vault.rootFolder).first()
+            val destinationSubfolders = vault.findCipherFolderEntitySubfolders(rootFolder).first()
 
             assertEquals(
                 folderToRelocate.copy(parentFolderId = updatedFolderToRelocate.parentFolderId),

@@ -31,20 +31,23 @@ class CreateFolderTests : TestContext() {
     suspend fun `createFolder with blank name throws IllegalArgumentException`(displayName: String) {
         // Act, Assert
         assertThrows<IllegalArgumentException> {
-            vault.createFolder(displayName, vault.rootFolder)
+            vault.createFolder(displayName, vault.findCipherFolderEntity(Vault.ROOT_FOLDER_ID))
         }
     }
 
     @ParameterizedTest
     @ArgumentsSource(DisplayNameProvider::class)
     suspend fun `createFolder successfully creates folder`(displayName: String) {
+        // Arrange
+        val rootFolder = vault.findCipherFolderEntity(Vault.ROOT_FOLDER_ID)
+
         // Act
-        vault.createFolder(displayName, vault.rootFolder)
+        vault.createFolder(displayName, rootFolder)
 
         // Assert
         reloadVault()
 
-        val cipherFolderEntities = vault.findCipherFolderEntitySubfolders(vault.rootFolder).first()
+        val cipherFolderEntities = vault.findCipherFolderEntitySubfolders(rootFolder).first()
         assertNotNull(cipherFolderEntities.singleOrNull { folder -> folder.displayName == displayName })
     }
 
@@ -67,16 +70,19 @@ class CreateFolderTests : TestContext() {
     @ParameterizedTest
     @ValueSource(ints = [25])
     suspend fun `createFolder is thread-safe`(amount: Int) = withContext(Dispatchers.Default) {
+        // Arrange
+        val rootFolder = vault.findCipherFolderEntity(Vault.ROOT_FOLDER_ID)
+
         // Act
         (0..<amount)
-            .map { index -> async { vault.createFolder(index.toPaddedString(), vault.rootFolder) } }
+            .map { index -> async { vault.createFolder(index.toPaddedString(), rootFolder) } }
             .awaitAll()
 
         // Assert
         val expectedDisplayNames = (0..<amount).map { index -> index.toPaddedString() }.sorted()
 
         reloadVault()
-        val folders = vault.findCipherFolderEntitySubfolders(vault.rootFolder).first()
+        val folders = vault.findCipherFolderEntitySubfolders(rootFolder).first()
         val displayNames = folders.map { it.displayName }.sorted()
 
         assertEquals(expectedDisplayNames, displayNames)
@@ -85,9 +91,12 @@ class CreateFolderTests : TestContext() {
     @ParameterizedTest
     @ValueSource(ints = [25])
     suspend fun `createFolder and renameFolder are thread-safe`(amount: Int) = withContext(Dispatchers.Default) {
+        // Arrange
+        val rootFolder = vault.findCipherFolderEntity(Vault.ROOT_FOLDER_ID)
+
         // Act
         (0..<amount)
-            .map { index -> async { vault.createFolder(index.toPaddedString(), vault.rootFolder) } }
+            .map { index -> async { vault.createFolder(index.toPaddedString(), rootFolder) } }
             .map { deferred ->
                 async {
                     val folder = deferred.await()
@@ -101,7 +110,7 @@ class CreateFolderTests : TestContext() {
         val expectedDisplayNames = (0..<amount).map { index -> "${index.toPaddedString()}!" }.sorted()
 
         reloadVault()
-        val folders = vault.findCipherFolderEntitySubfolders(vault.rootFolder).first()
+        val folders = vault.findCipherFolderEntitySubfolders(rootFolder).first()
         val displayNames = folders.map { it.displayName }.sorted()
 
         assertEquals(expectedDisplayNames, displayNames)
