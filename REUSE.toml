@@ -7,6 +7,7 @@ version = 1
 [[annotations]]
 path = [
     "androidApp/src/**/ic_launcher*.png",
+    "shared/src/jvmTest/resources/protobuf/**",
     "fastlane/metadata/android/en-US/**",
     "fastlane/metadata/android/de/**",
     ".idea/**",
