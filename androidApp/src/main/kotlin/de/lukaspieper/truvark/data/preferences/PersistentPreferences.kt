@@ -16,7 +16,6 @@ import androidx.datastore.preferences.preferencesDataStore
 import de.lukaspieper.truvark.data.preferences.PreferencesKeys.ALLOW_SCREEN_CAPTURE
 import de.lukaspieper.truvark.data.preferences.PreferencesKeys.BIOMETRIC_CONFIG
 import de.lukaspieper.truvark.data.preferences.PreferencesKeys.IMAGES_FIT_SCREEN
-import de.lukaspieper.truvark.data.preferences.PreferencesKeys.IS_LIST_LAYOUT
 import de.lukaspieper.truvark.data.preferences.PreferencesKeys.LOGGING_ALLOWED
 import de.lukaspieper.truvark.data.preferences.PreferencesKeys.RECENT_VAULT_ROOT_URIS
 import de.lukaspieper.truvark.data.preferences.migrations.RecentlyUsedVaultRootUrisMigration
@@ -82,16 +81,6 @@ public class PersistentPreferences(context: Context) {
 
     public val loggingAllowed: Flow<Boolean> = dataStore.data.map { preferences ->
         preferences[LOGGING_ALLOWED] ?: false
-    }
-
-    public suspend fun saveIsListLayout(isListLayout: Boolean) {
-        dataStore.edit { preferences ->
-            preferences[IS_LIST_LAYOUT] = isListLayout
-        }
-    }
-
-    public val isListLayout: Flow<Boolean> = dataStore.data.map { preferences ->
-        preferences[IS_LIST_LAYOUT] ?: false
     }
 
     public suspend fun saveImagesFitScreen(fitScreen: Boolean) {

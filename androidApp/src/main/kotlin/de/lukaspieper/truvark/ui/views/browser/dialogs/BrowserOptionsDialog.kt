@@ -41,7 +41,7 @@ import androidx.compose.ui.unit.dp
 import de.lukaspieper.truvark.domain.browser.BrowserLayout
 import de.lukaspieper.truvark.domain.browser.BrowserSortCriterion
 import de.lukaspieper.truvark.domain.browser.BrowserSortDirection
-import de.lukaspieper.truvark.domain.browser.BrowserSortState
+import de.lukaspieper.truvark.domain.browser.BrowserViewOptions
 import de.lukaspieper.truvark.shared.generated.resources.Res
 import de.lukaspieper.truvark.shared.generated.resources.browser_options_layout
 import de.lukaspieper.truvark.shared.generated.resources.browser_options_sort_by
@@ -60,11 +60,8 @@ import org.jetbrains.compose.resources.stringResource as sharedStringResource
 @Composable
 internal fun BrowserOptionsDialog(
     hideDialog: () -> Unit,
-    layout: BrowserLayout,
-    updateLayout: (BrowserLayout) -> Unit,
-    sortState: BrowserSortState,
-    updateSortCriterion: (BrowserSortCriterion) -> Unit,
-    updateSortDirection: (BrowserSortDirection) -> Unit,
+    browserViewOptions: BrowserViewOptions,
+    applyBrowserViewOptions: (BrowserViewOptions) -> Unit,
     modifier: Modifier = Modifier
 ) {
     MaterialDialog(
@@ -75,7 +72,7 @@ internal fun BrowserOptionsDialog(
             IconButton(onClick = hideDialog) {
                 Icon(
                     imageVector = MaterialSymbols.Close,
-                    contentDescription = null
+                    contentDescription = null,
                 )
             }
         },
@@ -86,12 +83,16 @@ internal fun BrowserOptionsDialog(
                     horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    BrowserLayout.entries.forEachIndexed { index, option ->
-                        val isSelected = option == layout
+                    BrowserLayout.entries.forEachIndexed { index, layoutOption ->
+                        val isSelected = layoutOption == browserViewOptions.layout
 
                         ToggleButton(
                             checked = isSelected,
-                            onCheckedChange = { if (it) updateLayout(option) },
+                            onCheckedChange = { checked ->
+                                if (checked) {
+                                    applyBrowserViewOptions(browserViewOptions.copy(layout = layoutOption))
+                                }
+                            },
                             shapes = when (index) {
                                 0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
 
@@ -103,11 +104,11 @@ internal fun BrowserOptionsDialog(
                             },
                             modifier = Modifier.weight(if (isSelected) 2f else 1f)
                         ) {
-                            Icon(option.icon, null)
+                            Icon(layoutOption.icon, null)
 
                             if (isSelected) {
                                 Spacer(Modifier.size(ToggleButtonDefaults.IconSpacing))
-                                SingleLineText(text = sharedStringResource(option.label))
+                                SingleLineText(text = sharedStringResource(layoutOption.label))
                             }
                         }
                     }
@@ -116,10 +117,18 @@ internal fun BrowserOptionsDialog(
 
             SettingsSection(title = sharedStringResource(Res.string.browser_options_sort_by)) {
                 Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.paddings.medium)) {
-                    BrowserSortSplitButton(criterion = sortState.criterion, updateSortCriterion = updateSortCriterion)
+                    BrowserSortSplitButton(
+                        criterion = browserViewOptions.sortCriterion,
+                        updateSortCriterion = { criterion ->
+                            applyBrowserViewOptions(browserViewOptions.copy(sortCriterion = criterion))
+                        }
+                    )
+
                     BrowserSortDirectionButtonGroup(
-                        direction = sortState.direction,
-                        updateSortDirection = updateSortDirection,
+                        direction = browserViewOptions.sortDirection,
+                        updateSortDirection = { direction ->
+                            applyBrowserViewOptions(browserViewOptions.copy(sortDirection = direction))
+                        },
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
@@ -273,10 +282,7 @@ private fun BrowserSortDirectionButtonGroup(
 private fun BrowserOptionsDialogPreview() = PreviewHost {
     BrowserOptionsDialog(
         hideDialog = {},
-        layout = BrowserLayout.LIST,
-        updateLayout = {},
-        sortState = BrowserSortState(),
-        updateSortCriterion = {},
-        updateSortDirection = {},
+        browserViewOptions = BrowserViewOptions(layout = BrowserLayout.LIST),
+        applyBrowserViewOptions = {},
     )
 }

@@ -6,7 +6,6 @@
 
 package de.lukaspieper.truvark.domain.browser
 
-import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.vector.ImageVector
 import de.lukaspieper.truvark.domain.entities.CipherFileEntity
 import de.lukaspieper.truvark.domain.entities.CipherFolderEntity
@@ -36,31 +35,7 @@ public enum class BrowserSortCriterion(
     ),
 }
 
-public enum class BrowserSortDirection {
-    ASCENDING,
-    DESCENDING
-}
-
-@Immutable
-public data class BrowserSortState(
-    public val criterion: BrowserSortCriterion = BrowserSortCriterion.CREATION_TIMESTAMP,
-    public val direction: BrowserSortDirection = BrowserSortDirection.DESCENDING,
-) {
-    public val folderComparator: Comparator<CipherFolderEntity>
-        get() = this.criterion.folderComparator.withDirection(direction)
-
-    public val fileComparator: Comparator<CipherFileEntity>
-        get() = this.criterion.fileComparator.withDirection(direction)
-}
-
 /** Compares names case-insensitively first, then case-sensitively for equal spellings. */
 private fun <T> compareByName(name: (T) -> String): Comparator<T> {
     return compareBy(String.CASE_INSENSITIVE_ORDER, name).thenBy(name)
-}
-
-private fun <T> Comparator<T>.withDirection(direction: BrowserSortDirection): Comparator<T> {
-    return when (direction) {
-        BrowserSortDirection.ASCENDING -> this
-        BrowserSortDirection.DESCENDING -> reversed()
-    }
 }

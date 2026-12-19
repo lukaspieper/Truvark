@@ -8,10 +8,7 @@ package de.lukaspieper.truvark.ui.views.browser.dialogs
 
 import android.net.Uri
 import androidx.compose.runtime.Composable
-import de.lukaspieper.truvark.domain.browser.BrowserLayout
-import de.lukaspieper.truvark.domain.browser.BrowserSortCriterion
-import de.lukaspieper.truvark.domain.browser.BrowserSortDirection
-import de.lukaspieper.truvark.domain.browser.BrowserSortState
+import de.lukaspieper.truvark.domain.browser.BrowserViewOptions
 
 internal enum class BrowserDialogs {
     NONE,
@@ -26,7 +23,6 @@ internal enum class BrowserDialogs {
 internal fun BrowserDialogHost(
     visibleDialog: BrowserDialogs,
     hideDialog: () -> Unit,
-    layout: BrowserLayout,
     folderName: String,
     isRootLevel: Boolean,
     createFolder: suspend (String) -> Boolean,
@@ -34,21 +30,16 @@ internal fun BrowserDialogHost(
     encryptFiles: (List<Uri>, Boolean) -> Unit,
     encryptDirectory: (Uri, Boolean) -> Unit,
     deleteSelectedCipherEntities: () -> Unit,
-    updateLayout: (BrowserLayout) -> Unit,
-    sortState: BrowserSortState,
-    updateSortCriterion: (BrowserSortCriterion) -> Unit,
-    updateSortDirection: (BrowserSortDirection) -> Unit,
+    browserViewOptions: BrowserViewOptions,
+    applyBrowserViewOptions: (BrowserViewOptions) -> Unit,
 ) {
     when (visibleDialog) {
         BrowserDialogs.NONE -> Unit
 
         BrowserDialogs.BROWSER_OPTIONS -> BrowserOptionsDialog(
             hideDialog = hideDialog,
-            layout = layout,
-            updateLayout = updateLayout,
-            sortState = sortState,
-            updateSortCriterion = updateSortCriterion,
-            updateSortDirection = updateSortDirection,
+            browserViewOptions = browserViewOptions,
+            applyBrowserViewOptions = applyBrowserViewOptions,
         )
 
         BrowserDialogs.NEW_FOLDER -> NewFolderDialog(

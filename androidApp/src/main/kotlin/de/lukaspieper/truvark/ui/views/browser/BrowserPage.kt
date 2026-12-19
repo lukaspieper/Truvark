@@ -21,7 +21,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.ImageLoader
 import de.lukaspieper.truvark.KoinModule
 import de.lukaspieper.truvark.ListPaneRoute
@@ -52,7 +51,6 @@ public fun BrowserPage(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    val layout by viewModel.layout.collectAsStateWithLifecycle(BrowserLayout.GRID)
     var visibleDialog by rememberSaveable { mutableStateOf(BrowserDialogs.NONE) }
     var isVaultLockingConfirmed by rememberSaveable { mutableStateOf(false) }
 
@@ -85,7 +83,7 @@ public fun BrowserPage(
         folderHierarchyLevel = viewModel.sortedCurrentFolderHierarchyLevel,
         selectionState = viewModel.selectionState,
         isRootLevel = viewModel.isRootLevel,
-        layout = layout,
+        layout = viewModel.browserViewOptions.layout,
         decryptSelectedCipherEntities = viewModel::decryptSelectedCipherEntities,
         relocateSelectedCipherEntities = viewModel::relocateSelectedCipherEntities,
         showDialog = { visibleDialog = it },
@@ -117,7 +115,6 @@ public fun BrowserPage(
     BrowserDialogHost(
         visibleDialog = visibleDialog,
         hideDialog = { visibleDialog = BrowserDialogs.NONE },
-        layout = layout,
         folderName = viewModel.sortedCurrentFolderHierarchyLevel.folder.displayName,
         isRootLevel = viewModel.isRootLevel,
         createFolder = viewModel::createCipherFolderEntity,
@@ -125,10 +122,8 @@ public fun BrowserPage(
         encryptFiles = viewModel::encryptFiles,
         encryptDirectory = viewModel::encryptDirectory,
         deleteSelectedCipherEntities = viewModel::deleteSelectedCipherEntities,
-        updateLayout = viewModel::updateLayout,
-        sortState = viewModel.browserSortState,
-        updateSortCriterion = viewModel::updateSortCriterion,
-        updateSortDirection = viewModel::updateSortDirection,
+        browserViewOptions = viewModel.browserViewOptions,
+        applyBrowserViewOptions = viewModel::applyBrowserViewOptions,
     )
 }
 

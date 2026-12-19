@@ -20,11 +20,7 @@ import coil3.ImageLoader
 import de.lukaspieper.truvark.R
 import de.lukaspieper.truvark.data.io.AndroidFileSystem
 import de.lukaspieper.truvark.data.io.FileInfo
-import de.lukaspieper.truvark.data.preferences.PersistentPreferences
-import de.lukaspieper.truvark.domain.browser.BrowserLayout
-import de.lukaspieper.truvark.domain.browser.BrowserSortCriterion
-import de.lukaspieper.truvark.domain.browser.BrowserSortDirection
-import de.lukaspieper.truvark.domain.browser.BrowserSortState
+import de.lukaspieper.truvark.domain.browser.BrowserViewOptions
 import de.lukaspieper.truvark.domain.entities.CipherFileEntity
 import de.lukaspieper.truvark.domain.entities.CipherFolderEntity
 import de.lukaspieper.truvark.domain.vault.Vault
@@ -34,10 +30,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.conflate
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.flow.transform
@@ -52,7 +46,6 @@ import kotlin.uuid.Uuid
 public class BrowserViewModel(
     private val vault: Vault,
     private val fileSystem: AndroidFileSystem,
-    private val preferences: PersistentPreferences,
     public val imageLoader: ImageLoader,
 ) : ViewModel() {
     private var updateFolderHierarchyLevelJob: Job
@@ -62,21 +55,17 @@ public class BrowserViewModel(
     private val currentFolderHierarchyLevel: FolderHierarchyLevel by derivedStateOf { backstack.last() }
 
     public val isRootLevel: Boolean by derivedStateOf { currentFolderHierarchyLevel.folder.id == Vault.ROOT_FOLDER_ID }
-    public val layout: Flow<BrowserLayout> = preferences.isListLayout.map { isListLayout ->
-        if (isListLayout) BrowserLayout.LIST else BrowserLayout.GRID
-    }
+    public val selectionState: SelectionState = SelectionState()
 
-    internal var browserSortState: BrowserSortState by mutableStateOf(BrowserSortState())
+    internal var browserViewOptions: BrowserViewOptions by mutableStateOf(BrowserViewOptions())
         private set
 
     internal val sortedCurrentFolderHierarchyLevel: FolderHierarchyLevel by derivedStateOf {
         currentFolderHierarchyLevel.copy(
-            folders = currentFolderHierarchyLevel.folders.sortedWith(browserSortState.folderComparator),
-            files = currentFolderHierarchyLevel.files.sortedWith(browserSortState.fileComparator)
+            folders = currentFolderHierarchyLevel.folders.sortedWith(browserViewOptions.folderComparator),
+            files = currentFolderHierarchyLevel.files.sortedWith(browserViewOptions.fileComparator)
         )
     }
-
-    public val selectionState: SelectionState = SelectionState()
 
     init {
         updateFolderHierarchyLevelJob = updateFolderHierarchyLevel()
@@ -281,18 +270,8 @@ public class BrowserViewModel(
         }
     }
 
-    public fun updateLayout(layout: BrowserLayout) {
-        viewModelScope.launch {
-            preferences.saveIsListLayout(layout == BrowserLayout.LIST)
-        }
-    }
-
-    internal fun updateSortCriterion(criterion: BrowserSortCriterion) {
-        browserSortState = browserSortState.copy(criterion = criterion)
-    }
-
-    internal fun updateSortDirection(direction: BrowserSortDirection) {
-        browserSortState = browserSortState.copy(direction = direction)
+    internal fun applyBrowserViewOptions(options: BrowserViewOptions) {
+        browserViewOptions = options
     }
 
     @Immutable
