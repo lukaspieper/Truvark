@@ -71,6 +71,7 @@ cover the most important features.
 - [ ] Show information for missing files
 
 # Release steps
+- [ ] Create new CSV rows for changed Protobuf schemas (in `shared` test resources)
 - [ ] Update `versionCode` and `versionName`
 - [ ] Add changelog to Fastlane (`/fastlane/metadata/android/{en-US}/changelogs/{versionCode}.txt`) 
 - [ ] Create a new release (with tag)

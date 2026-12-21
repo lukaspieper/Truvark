@@ -10,10 +10,13 @@ import de.lukaspieper.truvark.domain.entities.CipherFileEntity
 import de.lukaspieper.truvark.domain.entities.CipherFolderEntity
 import de.lukaspieper.truvark.domain.entities.OriginalFileMetadata
 import de.lukaspieper.truvark.domain.vault.VaultConfig
+import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.protobuf.ProtoBuf
 import org.junit.jupiter.api.Assertions.assertArrayEquals
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Disabled
+import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.CsvFileSource
 import java.util.Base64
@@ -26,6 +29,50 @@ import kotlin.uuid.Uuid
  * changed the corresponding payload shape.
  */
 class ProtobufUpgradeCompatibilityTests {
+
+    @Disabled("Only used to generate new CSV rows for the current schema")
+    @Test
+    internal fun `generate csv rows for current schema`() {
+        fun <T> printCsvRow(
+            fileName: String,
+            serializer: KSerializer<T>,
+            value: T,
+            extraColumns: List<Any?> = emptyList()
+        ) {
+            val csvColumns = listOf(
+                "2.2.0",
+                Base64.getEncoder().encodeToString(ProtoBuf.encodeToByteArray(serializer, value))
+            ) + extraColumns.map { it?.toString() ?: "<null>" }
+
+            println("$fileName\n${csvColumns.joinToString(",")}\n")
+        }
+
+        val cipherFileEntity = FixedFixtureValues.cipherFileEntities.first()
+        printCsvRow(
+            fileName = "cipher-file-entities.csv",
+            serializer = ListSerializer(CipherFileEntity.serializer()),
+            value = FixedFixtureValues.cipherFileEntities,
+            extraColumns = listOf(cipherFileEntity.mediaWidth, cipherFileEntity.mediaHeight)
+        )
+
+        printCsvRow(
+            fileName = "cipher-folder-entities.csv",
+            serializer = ListSerializer(CipherFolderEntity.serializer()),
+            value = FixedFixtureValues.cipherFolderEntities
+        )
+
+        printCsvRow(
+            fileName = "original-file-metadata.csv",
+            serializer = OriginalFileMetadata.serializer(),
+            value = FixedFixtureValues.originalFileMetadata
+        )
+
+        printCsvRow(
+            fileName = "vault-config.csv",
+            serializer = VaultConfig.serializer(),
+            value = FixedFixtureValues.vaultConfig
+        )
+    }
 
     @ParameterizedTest(name = "{0}")
     @CsvFileSource(files = ["src/jvmTest/resources/protobuf/compatibility/vault-config.csv"], numLinesToSkip = 1)
