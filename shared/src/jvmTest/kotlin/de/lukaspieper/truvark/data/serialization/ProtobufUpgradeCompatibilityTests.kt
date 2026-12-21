@@ -1,0 +1,162 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Lukas Pieper
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+package de.lukaspieper.truvark.data.serialization
+
+import de.lukaspieper.truvark.domain.entities.CipherFileEntity
+import de.lukaspieper.truvark.domain.entities.CipherFolderEntity
+import de.lukaspieper.truvark.domain.entities.OriginalFileMetadata
+import de.lukaspieper.truvark.domain.vault.VaultConfig
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.protobuf.ProtoBuf
+import org.junit.jupiter.api.Assertions.assertArrayEquals
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.CsvFileSource
+import java.util.Base64
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Instant
+import kotlin.uuid.Uuid
+
+/**
+ * Fixtures are immutable Base64-encoded protobuf bytes. Each fixture CSV has one row only for releases that
+ * changed the corresponding payload shape.
+ */
+class ProtobufUpgradeCompatibilityTests {
+
+    @ParameterizedTest(name = "{0}")
+    @CsvFileSource(files = ["src/jvmTest/resources/protobuf/compatibility/vault-config.csv"], numLinesToSkip = 1)
+    internal fun `released vault config can be decoded by current schema`(schema: String, fixtureBase64: String) {
+        // Arrange
+        val bytes = Base64.getDecoder().decode(fixtureBase64)
+
+        // Act
+        val decoded = VaultConfig.fromByteArray(bytes)
+
+        // Assert
+        assertEquals(FixedFixtureValues.vaultConfig, decoded, schema)
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @CsvFileSource(
+        files = ["src/jvmTest/resources/protobuf/compatibility/cipher-folder-entities.csv"],
+        numLinesToSkip = 1,
+    )
+    internal fun `released cipher folder entity list can be decoded by current schema`(
+        schema: String,
+        fixtureBase64: String,
+    ) {
+        // Arrange
+        val bytes = Base64.getDecoder().decode(fixtureBase64)
+
+        // Act
+        val decoded = ProtoBuf.decodeFromByteArray(ListSerializer(CipherFolderEntity.serializer()), bytes)
+
+        // Assert
+        assertEquals(FixedFixtureValues.cipherFolderEntities, decoded, schema)
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @CsvFileSource(
+        files = ["src/jvmTest/resources/protobuf/compatibility/cipher-file-entities.csv"],
+        numLinesToSkip = 1,
+        nullValues = ["<null>"],
+    )
+    internal fun `released cipher file entity list can be decoded by current schema`(
+        schema: String,
+        fixtureBase64: String,
+        expectedMediaWidth: Int?,
+        expectedMediaHeight: Int?,
+    ) {
+        // Arrange
+        val bytes = Base64.getDecoder().decode(fixtureBase64)
+
+        // Act
+        val decoded = ProtoBuf.decodeFromByteArray(ListSerializer(CipherFileEntity.serializer()), bytes)
+
+        // Assert
+        assertEquals(FixedFixtureValues.cipherFileEntities.size, decoded.size, schema)
+        FixedFixtureValues.cipherFileEntities.zip(decoded).forEach { (expected, actual) ->
+            // Manually compare fields because of transient properties and private copy().
+            assertEquals(expected.id, actual.id, schema)
+            assertEquals(expected.fullName, actual.fullName, schema)
+            assertEquals(expected.mimeType, actual.mimeType, schema)
+            assertEquals(expected.fileSize, actual.fileSize, schema)
+            assertEquals(expected.mediaDuration, actual.mediaDuration, schema)
+            assertEquals(expected.creationTimestamp, actual.creationTimestamp, schema)
+            assertArrayEquals(expected.sha256Digest, actual.sha256Digest, schema)
+            assertEquals(expectedMediaWidth, actual.mediaWidth, schema)
+            assertEquals(expectedMediaHeight, actual.mediaHeight, schema)
+        }
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @CsvFileSource(
+        files = ["src/jvmTest/resources/protobuf/compatibility/original-file-metadata.csv"],
+        numLinesToSkip = 1,
+    )
+    internal fun `released original file metadata can be decoded by current schema`(
+        schema: String,
+        fixtureBase64: String,
+    ) {
+        // Arrange
+        val bytes = Base64.getDecoder().decode(fixtureBase64)
+
+        // Act
+        val decoded = OriginalFileMetadata.fromByteArray(bytes)
+
+        // Assert
+        assertEquals(FixedFixtureValues.originalFileMetadata, decoded, schema)
+    }
+
+    /**
+     * Stable values encoded in the initial CSV fixtures. Changing these will break the upgrade compatibility tests.
+     */
+    private object FixedFixtureValues {
+        val vaultConfig = VaultConfig(
+            id = Uuid.parse("13cb3c31-558c-4fb8-8463-9f6ac863e25d"),
+            name = "vault",
+            argon2Config = $$"$argon2id$v=19$m=128,t=1,p=1$rJ1spVunk2I1NWBmJgcZhA",
+            encryptedStreamingAeadKeyset = Base64.getDecoder().decode(
+                "Ep8BVjM0bVOVFE899YySzd5NR48+QRXhhideI3H+CJErWgstPryVqN7Nmz5R7NDvDSs6lS9EC1hELTfmkY/1fgDkvX5SA02isSIQTzYRr5ph9ge+Sz+kIW1E9IUZCDK+hBx42I3AP/g+/YXzZNJ+6rUp1oEkOzrlbakjfJb0HaH6aUUgbUYu+dVbsyi07+L+g2vMF4Ssu7/t+d/ALIiap//Q"
+            ),
+            encryptedPrfKeyset = Base64.getDecoder().decode(
+                "Eo0BQ92JGa3boMjYcwyvaV165CzujsNRHU6SCOZW2dNXQEqSpsxy+XzN6thWajwABaERh6G4sP6EtoyHMICk02PTUMU33PtAJXpluMDIDMEcmeCeHaRPCtKNhrIUl8NOpD3XIRwbavecAafKElKdPmRkgF/bA+pI+G007tAJVYR0Ma9Tn1nRjjc2ld5gBf6h"
+            ),
+        )
+
+        val cipherFolderEntities = listOf(
+            CipherFolderEntity(
+                id = Uuid.parse("c133bbf2-12f7-4a51-8f94-882e39adde0c"),
+                displayName = "Root level folder",
+                parentFolderId = Uuid.NIL,
+                creationTimestamp = Instant.parse("2026-01-02T03:04:05Z"),
+            )
+        )
+
+        val cipherFileEntities = listOf(
+            CipherFileEntity(
+                id = Uuid.parse("c18e9711-bf68-4204-9075-e4f0bc653439"),
+                fullName = "VID.mp4",
+                mimeType = "video/mp4",
+                fileSize = 412_321_987L,
+                creationTimestamp = Instant.parse("2026-03-04T05:06:07Z"),
+                folderId = Uuid.NIL, // Transient property
+                mediaDuration = 90.minutes,
+                mediaWidth = 1920,
+                mediaHeight = 1080
+            ).apply {
+                sha256Digest = Base64.getDecoder().decode("f1clWE9wqmWhzN3THWfA7ulHttneB/9c7Y3ewyMxfQM=")
+            }
+        )
+
+        val originalFileMetadata = OriginalFileMetadata(
+            fullName = "VID.mp4",
+            mimeType = "video/mp4",
+            fileSize = 412_321_987L,
+        )
+    }
+}
