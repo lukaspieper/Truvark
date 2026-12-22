@@ -10,6 +10,7 @@ package de.lukaspieper.truvark.domain.entities
 
 import de.lukaspieper.truvark.data.serialization.UuidByteArraySerializer
 import de.lukaspieper.truvark.domain.Indexable
+import de.lukaspieper.truvark.domain.browser.BrowserViewOptions
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.UseSerializers
 import kotlinx.serialization.protobuf.ProtoNumber
@@ -28,7 +29,10 @@ public data class CipherFolderEntity(
     public val parentFolderId: Uuid,
 
     @ProtoNumber(4)
-    public val creationTimestamp: Instant
+    public val creationTimestamp: Instant,
+
+    @ProtoNumber(5)
+    public val browserViewOptions: BrowserViewOptions? = null
 ) : Indexable {
     init {
         require(displayName.isNotBlank())

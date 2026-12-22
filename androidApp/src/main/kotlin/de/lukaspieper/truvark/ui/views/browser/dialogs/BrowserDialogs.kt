@@ -32,6 +32,7 @@ internal fun BrowserDialogHost(
     deleteSelectedCipherEntities: () -> Unit,
     browserViewOptions: BrowserViewOptions,
     applyBrowserViewOptions: (BrowserViewOptions) -> Unit,
+    saveBrowserViewOptions: () -> Unit,
 ) {
     when (visibleDialog) {
         BrowserDialogs.NONE -> Unit
@@ -40,6 +41,7 @@ internal fun BrowserDialogHost(
             hideDialog = hideDialog,
             browserViewOptions = browserViewOptions,
             applyBrowserViewOptions = applyBrowserViewOptions,
+            saveBrowserViewOptions = saveBrowserViewOptions,
         )
 
         BrowserDialogs.NEW_FOLDER -> NewFolderDialog(

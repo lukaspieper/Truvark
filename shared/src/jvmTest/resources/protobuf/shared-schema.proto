@@ -16,6 +16,8 @@ message CipherFolderEntity {
   required string displayName = 2;
   required bytes parentFolderId = 3;
   required string creationTimestamp = 4;
+  // WARNING: a default value decoded when value is missing
+  optional BrowserViewOptions browserViewOptions = 5;
 }
 
 // serial name 'de.lukaspieper.truvark.domain.entities.CipherFileEntity'
@@ -38,4 +40,32 @@ message OriginalFileMetadata {
   required string fullName = 1;
   required string mimeType = 2;
   required int64 fileSize = 3;
+}
+
+// serial name 'de.lukaspieper.truvark.domain.browser.BrowserViewOptions?'
+message BrowserViewOptions {
+  // WARNING: a default value decoded when value is missing
+  optional BrowserLayout layout = 1;
+  // WARNING: a default value decoded when value is missing
+  optional BrowserSortCriterion sortCriterion = 2;
+  // WARNING: a default value decoded when value is missing
+  optional BrowserSortDirection sortDirection = 3;
+}
+
+// serial name 'de.lukaspieper.truvark.domain.browser.BrowserLayout'
+enum BrowserLayout {
+  LIST = 0;
+  GRID = 1;
+}
+
+// serial name 'de.lukaspieper.truvark.domain.browser.BrowserSortCriterion'
+enum BrowserSortCriterion {
+  NAME = 0;
+  CREATION_TIMESTAMP = 1;
+}
+
+// serial name 'de.lukaspieper.truvark.domain.browser.BrowserSortDirection'
+enum BrowserSortDirection {
+  ASCENDING = 0;
+  DESCENDING = 1;
 }

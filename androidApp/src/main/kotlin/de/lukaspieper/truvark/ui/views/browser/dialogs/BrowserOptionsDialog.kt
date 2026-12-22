@@ -62,14 +62,20 @@ internal fun BrowserOptionsDialog(
     hideDialog: () -> Unit,
     browserViewOptions: BrowserViewOptions,
     applyBrowserViewOptions: (BrowserViewOptions) -> Unit,
+    saveBrowserViewOptions: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val closeDialog = {
+        saveBrowserViewOptions()
+        hideDialog()
+    }
+
     MaterialDialog(
         modifier = modifier,
-        onDismissRequest = hideDialog,
+        onDismissRequest = closeDialog,
         title = Res.string.browser_options_title,
         titleAction = {
-            IconButton(onClick = hideDialog) {
+            IconButton(onClick = closeDialog) {
                 Icon(
                     imageVector = MaterialSymbols.Close,
                     contentDescription = null,
@@ -284,5 +290,6 @@ private fun BrowserOptionsDialogPreview() = PreviewHost {
         hideDialog = {},
         browserViewOptions = BrowserViewOptions(layout = BrowserLayout.LIST),
         applyBrowserViewOptions = {},
+        saveBrowserViewOptions = {},
     )
 }

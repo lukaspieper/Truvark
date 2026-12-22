@@ -12,8 +12,6 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import coil3.ImageLoader
@@ -57,8 +55,8 @@ public class BrowserViewModel(
     public val isRootLevel: Boolean by derivedStateOf { currentFolderHierarchyLevel.folder.id == Vault.ROOT_FOLDER_ID }
     public val selectionState: SelectionState = SelectionState()
 
-    internal var browserViewOptions: BrowserViewOptions by mutableStateOf(BrowserViewOptions())
-        private set
+    internal val browserViewOptions: BrowserViewOptions
+        get() = currentFolderHierarchyLevel.folder.browserViewOptions ?: BrowserViewOptions()
 
     internal val sortedCurrentFolderHierarchyLevel: FolderHierarchyLevel by derivedStateOf {
         currentFolderHierarchyLevel.copy(
@@ -171,6 +169,27 @@ public class BrowserViewModel(
         }
     }
 
+    internal fun applyBrowserViewOptions(options: BrowserViewOptions) {
+        if (options == browserViewOptions) return
+
+        val folder = currentFolderHierarchyLevel.folder.copy(browserViewOptions = options)
+        updatePeekOfStack { currentFolderHierarchyLevel.copy(folder = folder) }
+    }
+
+    @OptIn(DelicateCoroutinesApi::class)
+    internal fun saveBrowserViewOptions() {
+        val folder = currentFolderHierarchyLevel.folder
+        val options = browserViewOptions
+
+        GlobalScope.launch(Dispatchers.IO) {
+            try {
+                vault.updateFolderViewOptions(folder, options)
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR) { e.asLog() }
+            }
+        }
+    }
+
     private fun updatePeekOfStack(updatePeek: () -> FolderHierarchyLevel) {
         synchronized(backstack) {
             backstack[backstack.lastIndex] = updatePeek()
@@ -268,10 +287,6 @@ public class BrowserViewModel(
 
             selectionState.disableSelectionMode()
         }
-    }
-
-    internal fun applyBrowserViewOptions(options: BrowserViewOptions) {
-        browserViewOptions = options
     }
 
     @Immutable

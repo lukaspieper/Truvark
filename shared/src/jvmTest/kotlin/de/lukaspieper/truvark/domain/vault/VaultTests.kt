@@ -6,6 +6,10 @@
 
 package de.lukaspieper.truvark.domain.vault
 
+import de.lukaspieper.truvark.domain.browser.BrowserLayout
+import de.lukaspieper.truvark.domain.browser.BrowserSortCriterion
+import de.lukaspieper.truvark.domain.browser.BrowserSortDirection
+import de.lukaspieper.truvark.domain.browser.BrowserViewOptions
 import de.lukaspieper.truvark.domain.vault.VaultConfig.Companion.MAX_VAULT_NAME_LENGTH
 import de.lukaspieper.truvark.test.TestContext
 import de.lukaspieper.truvark.test.data.AmountProvider
@@ -96,6 +100,46 @@ class VaultTests : TestContext() {
             // Assert
             assertTrue { fileEntities.all { file -> file.folderId == parentFolder.id } }
             assertEquals(createdFiles.sortedBy { it.id }, fileEntities.sortedBy { it.id })
+        }
+    }
+
+    @Nested
+    inner class UpdateFolderViewOptions {
+
+        @Test
+        suspend fun `updateFolderViewOptions persists options for a folder`() {
+            // Arrange
+            val folder = vault.createRandomCipherFolderEntity()
+            val options = BrowserViewOptions(
+                layout = BrowserLayout.LIST,
+                sortCriterion = BrowserSortCriterion.NAME,
+                sortDirection = BrowserSortDirection.ASCENDING
+            )
+
+            // Act
+            vault.updateFolderViewOptions(folder, options)
+
+            // Assert
+            reloadVault() // to ensure data is persisted to disk.
+
+            val folderFromDisk = vault.findCipherFolderEntity(folder.id)
+            assertEquals(options, folderFromDisk.browserViewOptions)
+        }
+
+        @Test
+        suspend fun `updateFolderViewOptions persists options for the root folder`() {
+            // Arrange
+            val options = BrowserViewOptions(layout = BrowserLayout.LIST)
+            val rootFolder = vault.findCipherFolderEntity(Vault.ROOT_FOLDER_ID)
+
+            // Act
+            vault.updateFolderViewOptions(rootFolder, options)
+
+            // Assert
+            reloadVault() // to ensure data is persisted to disk.
+
+            val rootFolderFromDisk = vault.findCipherFolderEntity(Vault.ROOT_FOLDER_ID)
+            assertEquals(options, rootFolderFromDisk.browserViewOptions)
         }
     }
 

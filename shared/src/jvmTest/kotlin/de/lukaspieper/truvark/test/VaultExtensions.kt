@@ -16,6 +16,12 @@ import kotlinx.coroutines.runBlocking
 import kotlin.time.Clock
 import kotlin.uuid.Uuid
 
+/**
+ * Creates test fixtures directly through their index files instead of the [Vault] API.
+ *
+ * These helpers are intended for arrange sections. Bypassing [Vault] avoids initializing the state of its private
+ * index handlers before the behavior under test is exercised.
+ */
 internal interface VaultExtensions {
 
     val vaultDirectoryInfo: DirectoryInfo
@@ -25,14 +31,19 @@ internal interface VaultExtensions {
         get() = runBlocking { fileSystem.findOrCreateDirectory(vaultDirectoryInfo, "files") } // Constant is private
 
     suspend fun Vault.createRandomCipherFolderEntity(
-        parentFolder: CipherFolderEntity = findCipherFolderEntity(Vault.ROOT_FOLDER_ID),
+        parentFolder: CipherFolderEntity = createRootFolderForTest(),
         displayName: String? = null
     ): CipherFolderEntity {
         val folder = createRandomCipherFolderEntities(1, parentFolder).single()
 
         return when {
             displayName != null -> {
-                val indexHandler = IndexHandler.FolderIndexHandler(vaultStreamingAead, fileSystem, config)
+                val indexHandler = IndexHandler.FolderIndexHandler(
+                    vaultStreamingAead,
+                    fileSystem,
+                    config,
+                    createRootFolderForTest()
+                )
 
                 indexHandler.updateItem(folder) { it.copy(displayName = displayName) }
             }
@@ -43,9 +54,14 @@ internal interface VaultExtensions {
 
     suspend fun Vault.createRandomCipherFolderEntities(
         amount: Int,
-        parentFolder: CipherFolderEntity = findCipherFolderEntity(Vault.ROOT_FOLDER_ID)
+        parentFolder: CipherFolderEntity = createRootFolderForTest()
     ): List<CipherFolderEntity> {
-        val indexHandler = IndexHandler.FolderIndexHandler(vaultStreamingAead, fileSystem, config)
+        val indexHandler = IndexHandler.FolderIndexHandler(
+            vaultStreamingAead,
+            fileSystem,
+            config,
+            createRootFolderForTest()
+        )
 
         val folders = (0..<amount).map { index ->
             CipherFolderEntity(
@@ -95,5 +111,14 @@ internal interface VaultExtensions {
 
     fun Int.toPaddedString(): String {
         return this.toString().padStart(3, '0')
+    }
+
+    fun Vault.createRootFolderForTest(): CipherFolderEntity {
+        return CipherFolderEntity(
+            id = Vault.ROOT_FOLDER_ID,
+            displayName = name,
+            parentFolderId = Vault.ROOT_FOLDER_ID,
+            creationTimestamp = kotlin.time.Instant.DISTANT_PAST
+        )
     }
 }

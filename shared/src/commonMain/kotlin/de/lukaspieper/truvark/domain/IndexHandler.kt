@@ -49,15 +49,14 @@ internal abstract class IndexHandler<T : Indexable>(
             }
         } ?: emptyList()
 
-        processPostDeserialization(items)
-        MutableStateFlow(items)
+        MutableStateFlow(processPostDeserialization(items))
     }
 
     internal val items: StateFlow<List<T>> by lazy { _items.asStateFlow() }
 
     protected abstract suspend fun readIndexFileOrNull(): InputStream?
     protected abstract suspend fun writeIndexFile(): OutputStream
-    protected open fun processPostDeserialization(items: List<T>): Unit = Unit
+    protected abstract fun processPostDeserialization(items: List<T>): List<T>
 
     internal suspend fun addItems(vararg items: T) {
         mutex.withLock {
@@ -109,7 +108,8 @@ internal abstract class IndexHandler<T : Indexable>(
     internal class FolderIndexHandler(
         streamingAead: StreamingAead,
         private val vaultFileSystem: VaultFileSystem,
-        vaultConfig: VaultConfig
+        vaultConfig: VaultConfig,
+        private val rootFolder: CipherFolderEntity
     ) : IndexHandler<CipherFolderEntity>(
         streamingAead = streamingAead,
         associatedData = vaultConfig.id.toByteArray() + "FolderIndex".encodeToByteArray(),
@@ -121,6 +121,12 @@ internal abstract class IndexHandler<T : Indexable>(
 
         override suspend fun writeIndexFile(): OutputStream {
             return vaultFileSystem.openOutputStream(vaultFileSystem.folderIndexFile)
+        }
+
+        override fun processPostDeserialization(items: List<CipherFolderEntity>): List<CipherFolderEntity> {
+            if (items.any { (id) -> id == rootFolder.id }) return items
+
+            return items + rootFolder
         }
     }
 
@@ -144,8 +150,8 @@ internal abstract class IndexHandler<T : Indexable>(
             return vaultFileSystem.openOutputStream(indexFile)
         }
 
-        override fun processPostDeserialization(items: List<CipherFileEntity>) {
-            items.forEach { file -> file.folderId = folder.id }
+        override fun processPostDeserialization(items: List<CipherFileEntity>): List<CipherFileEntity> {
+            return items.onEach { file -> file.folderId = folder.id }
         }
     }
 }

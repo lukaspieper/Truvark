@@ -124,6 +124,7 @@ public fun BrowserPage(
         deleteSelectedCipherEntities = viewModel::deleteSelectedCipherEntities,
         browserViewOptions = viewModel.browserViewOptions,
         applyBrowserViewOptions = viewModel::applyBrowserViewOptions,
+        saveBrowserViewOptions = viewModel::saveBrowserViewOptions,
     )
 }
 

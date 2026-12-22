@@ -12,6 +12,7 @@ import de.lukaspieper.truvark.crypto.DecryptingFileHandle
 import de.lukaspieper.truvark.data.io.DirectoryInfo
 import de.lukaspieper.truvark.data.io.FileInfo
 import de.lukaspieper.truvark.domain.IndexHandler
+import de.lukaspieper.truvark.domain.browser.BrowserViewOptions
 import de.lukaspieper.truvark.domain.entities.CipherFileEntity
 import de.lukaspieper.truvark.domain.entities.CipherFolderEntity
 import de.lukaspieper.truvark.work.DecryptingWorkBundle
@@ -39,8 +40,17 @@ public class Vault internal constructor(
     public val fileSystem: VaultFileSystem,
     private val scheduler: Scheduler
 ) {
-    private val folderIndexHandler = IndexHandler.FolderIndexHandler(streamingAead, fileSystem, config)
-
+    private val folderIndexHandler = IndexHandler.FolderIndexHandler(
+        streamingAead = streamingAead,
+        vaultFileSystem = fileSystem,
+        vaultConfig = config,
+        rootFolder = CipherFolderEntity(
+            id = ROOT_FOLDER_ID,
+            displayName = name,
+            parentFolderId = ROOT_FOLDER_ID,
+            creationTimestamp = Instant.DISTANT_PAST
+        )
+    )
     private val fileIndexHandlers = mutableMapOf<Uuid, IndexHandler.FileIndexHandler>()
 
     public val id: Uuid
@@ -51,22 +61,15 @@ public class Vault internal constructor(
 
     @Throws(NoSuchElementException::class)
     public fun findCipherFolderEntity(folderId: Uuid): CipherFolderEntity {
-        return when (folderId) {
-            ROOT_FOLDER_ID -> CipherFolderEntity(
-                id = ROOT_FOLDER_ID,
-                displayName = name,
-                parentFolderId = ROOT_FOLDER_ID,
-                creationTimestamp = Instant.DISTANT_PAST
-            )
+        val folder = folderIndexHandler.items.value.firstOrNull { it.id == folderId }
+            ?: throw NoSuchElementException("Folder with ID $folderId not found")
 
-            else -> folderIndexHandler.items.value.firstOrNull { it.id == folderId }
-                ?: throw NoSuchElementException("Folder with ID $folderId not found")
-        }
+        return if (folderId == ROOT_FOLDER_ID) folder.copy(displayName = name) else folder
     }
 
     public fun findCipherFolderEntitySubfolders(folder: CipherFolderEntity): Flow<List<CipherFolderEntity>> {
         return folderIndexHandler.items.map { list ->
-            list.filter { folderEntity -> folderEntity.parentFolderId == folder.id }
+            list.filter { folderEntity -> folderEntity.id != folder.id && folderEntity.parentFolderId == folder.id }
                 .sortedBy { folderEntity -> folderEntity.displayName }
         }
     }
@@ -104,6 +107,10 @@ public class Vault internal constructor(
         val updatedFolder = folderIndexHandler.updateItem(folder) { it.copy(displayName = displayName) }
 
         logcat(LogPriority.INFO) { "Folder (${updatedFolder.id}) updated" }
+    }
+
+    public suspend fun updateFolderViewOptions(folder: CipherFolderEntity, options: BrowserViewOptions) {
+        folderIndexHandler.updateItem(folder) { it.copy(browserViewOptions = options) }
     }
 
     /**

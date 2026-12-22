@@ -13,8 +13,12 @@ import de.lukaspieper.truvark.shared.generated.resources.Res
 import de.lukaspieper.truvark.shared.generated.resources.browser_sort_creation_timestamp
 import de.lukaspieper.truvark.shared.generated.resources.browser_sort_name
 import de.lukaspieper.truvark.ui.icons.MaterialSymbols
+import kotlinx.serialization.Serializable
 import org.jetbrains.compose.resources.StringResource
 
+// The default serializer persists each enum's ordinal, so never reorder or remove existing entries.
+// If that is ever required, introduce a custom serializer first.
+@Serializable
 public enum class BrowserSortCriterion(
     public val label: StringResource,
     public val icon: ImageVector,
