@@ -208,7 +208,11 @@ private fun CipherFilePager(
                     val physicalFile = remember(cipherFileEntity) { itemsData.physicalFilesById[cipherFileEntity.id] }
 
                     if (physicalFile == null) {
-                        FileNotFoundContentView(cipherFileEntity.fullName)
+                        FileNotFoundContentView(
+                            folderId = cipherFileEntity.folderId,
+                            fileId = cipherFileEntity.id,
+                            fileName = cipherFileEntity.fullName
+                        )
                     } else {
                         CipherFilePresenter(
                             fileName = cipherFileEntity.fullName,

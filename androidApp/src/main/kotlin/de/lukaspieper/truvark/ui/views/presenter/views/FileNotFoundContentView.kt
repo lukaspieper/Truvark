@@ -6,64 +6,68 @@
 
 package de.lukaspieper.truvark.ui.views.presenter.views
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.requiredSize
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
-import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialShapes
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import de.lukaspieper.truvark.R
 import de.lukaspieper.truvark.ui.icons.MaterialSymbols
 import de.lukaspieper.truvark.ui.preview.ElementPreviews
 import de.lukaspieper.truvark.ui.preview.PreviewHost
+import de.lukaspieper.truvark.ui.preview.PreviewSampleData.toPreviewUuid
+import kotlin.uuid.Uuid
 
 @Composable
 public fun FileNotFoundContentView(
+    folderId: Uuid,
+    fileId: Uuid,
     fileName: String,
     modifier: Modifier = Modifier
 ) {
-    Column(
+    PresenterFallbackContentView(
+        icon = MaterialSymbols.ManageSearch,
+        iconShape = MaterialShapes.Arch,
+        iconTint = MaterialTheme.colorScheme.onErrorContainer,
+        iconBackground = MaterialTheme.colorScheme.errorContainer,
+        title = stringResource(R.string.encrypted_file_not_found),
+        description = stringResource(R.string.encrypted_file_not_found_description),
         modifier = modifier,
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Icon(
-            MaterialSymbols.ManageSearch,
-            contentDescription = null,
-            modifier = Modifier
-                .requiredSize(100.dp)
-                .padding(bottom = 16.dp)
+        CopyableMetadataItem(
+            label = stringResource(R.string.file_display_name),
+            value = fileName,
+            shapes = ListItemDefaults.segmentedShapes(index = 0, count = 3)
         )
-
-        Text(
-            stringResource(R.string.encrypted_file_not_found),
-            textAlign = TextAlign.Center
+        CopyableMetadataItem(
+            label = stringResource(R.string.folder_id),
+            value = folderId.toHexString(),
+            shapes = ListItemDefaults.segmentedShapes(index = 1, count = 3)
         )
-        Spacer(modifier = Modifier.size(8.dp))
-        Text(
-            text = fileName,
-            fontStyle = FontStyle.Italic
+        CopyableMetadataItem(
+            label = stringResource(R.string.file_id),
+            value = fileId.toHexString(),
+            shapes = ListItemDefaults.segmentedShapes(index = 2, count = 3)
         )
     }
 }
 
 @ElementPreviews
 @Composable
-private fun FileNotFoundContentViewPreview() = PreviewHost(
-    backgroundColor = Color.Black,
-    contentColor = dynamicDarkColorScheme(LocalContext.current).onBackground
-) {
-    FileNotFoundContentView("example.txt")
+private fun FileNotFoundContentViewPreview() = PreviewHost(backgroundColor = Color.Black) {
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier.fillMaxSize()
+    ) {
+        FileNotFoundContentView(
+            folderId = 1.toPreviewUuid(),
+            fileId = 2.toPreviewUuid(),
+            fileName = "example.txt"
+        )
+    }
 }

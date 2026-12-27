@@ -15,7 +15,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <string name="deleting_files">Deleting files</string>
     <string name="cancel">Cancel</string>
     <string name="delete">Delete</string>
-    <string name="file_not_supported_info">This file format is not yet supported. You can simply decrypt the file on demand.</string>
+    <string name="file_not_supported_title">File type not supported</string>
+    <string name="file_not_supported_description">Decrypt this file to open it with another app.</string>
     <string name="clear">Clear</string>
     <string name="settings">Settings</string>
     <string name="vault">Vault</string>
@@ -30,6 +31,10 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <string name="no_vault_found_title">No vault found</string>
     <string name="delete_warning">You are about to delete the selected files and folders. This cannot be undone!</string>
     <string name="encrypted_file_not_found">Encrypted file not found!</string>
+    <string name="encrypted_file_not_found_description">If a backup is available, use the IDs below to identify and restore the file.</string>
+    <string name="file_display_name">File name</string>
+    <string name="folder_id">Folder ID</string>
+    <string name="file_id">File ID</string>
     <string name="notification_permission_description">Required for background encryption and decryption. Only low-priority progress notifications are shown.</string>
     <string name="notification_permission_title">Notifications required</string>
     <string name="grant_permission">Grant permission</string>

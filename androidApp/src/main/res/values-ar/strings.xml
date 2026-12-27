@@ -17,7 +17,6 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <string name="deleting_files">حذف الملفات</string>
     <string name="cancel">إلغاء</string>
     <string name="delete">حذف</string>
-    <string name="file_not_supported_info">هذا التنسيق غير مدعوم بعد. يمكنك ببساطة فك تشفير الملف عند الحاجة.</string>
     <string name="clear">مسح</string>
     <string name="settings">الإعدادات</string>
     <string name="vault">الخزنة</string>

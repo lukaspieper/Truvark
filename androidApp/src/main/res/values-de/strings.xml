@@ -17,7 +17,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <string name="deleting_files">Lösche Dateien</string>
     <string name="cancel">Abbrechen</string>
     <string name="delete">Löschen</string>
-    <string name="file_not_supported_info">Dieses Dateiformat wird aktuell noch nicht unterstützt. Bei Bedarf kannst Du die Datei einfach wieder entschlüsseln.</string>
+    <string name="file_not_supported_title">Dateityp nicht unterstützt</string>
+    <string name="file_not_supported_description">Entschlüssele die Datei, um sie mit einer anderen App zu öffnen.</string>
     <string name="app">App</string>
     <string name="logging">Protokollierung</string>
     <string name="clear">Leeren</string>
@@ -32,6 +33,10 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <string name="no_vault_found_title">Kein Tresor gefunden</string>
     <string name="delete_warning">Du bist dabei die ausgewählten Dateien und Ordner zu löschen. Dies kann nicht rückgängig gemacht werden!</string>
     <string name="encrypted_file_not_found">Verschlüsselte Datei nicht gefunden!</string>
+    <string name="encrypted_file_not_found_description">Wenn ein Backup verfügbar ist, verwende die IDs unten, um die Datei zu identifizieren und wiederherzustellen.</string>
+    <string name="file_display_name">Dateiname</string>
+    <string name="folder_id">Ordner-ID</string>
+    <string name="file_id">Datei-ID</string>
     <string name="notification_permission_description">Erforderlich für die Ver- und Entschlüsselung im Hintergrund. Es werden nur Benachrichtigungen mit niedriger Priorität angezeigt.</string>
     <string name="notification_permission_title">Benachrichtigungen erforderlich</string>
     <string name="grant_permission">Berechtigung zulassen</string>

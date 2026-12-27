@@ -41,6 +41,9 @@ public object MaterialSymbols {
     public val Code: ImageVector
         get() = code
 
+    public val ContentCopy: ImageVector
+        get() = content_copy
+
     public val Copyright: ImageVector
         get() = copyright
 
