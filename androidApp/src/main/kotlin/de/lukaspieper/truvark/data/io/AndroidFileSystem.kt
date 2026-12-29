@@ -184,7 +184,8 @@ public class AndroidFileSystem(private val context: Context) : FileSystem() {
     @Throws(Exception::class)
     private fun deleteDocument(uri: Uri) {
         try {
-            DocumentsContract.deleteDocument(context.contentResolver, uri)
+            val isDeleted = DocumentsContract.deleteDocument(context.contentResolver, uri)
+            if (!isDeleted) throw IOException("Could not delete document")
         } catch (e: IllegalArgumentException) {
             // For some reason, the FileNotFound exception is wrapped in an IllegalArgumentException.
             if (e.message?.contains("java.io.FileNotFoundException") == true) return

@@ -148,7 +148,7 @@ class VaultTests : TestContext() {
 
         @ParameterizedTest
         @ArgumentsSource(DisplayNameProvider::class)
-        fun `updateName updates name successfully`(updatedName: String) {
+        suspend fun `updateName updates name successfully`(updatedName: String) {
             // Act
             vault.updateName(updatedName)
 
@@ -159,7 +159,7 @@ class VaultTests : TestContext() {
         }
 
         @Test
-        fun `updateName with unchanged name does not fail`() {
+        suspend fun `updateName with unchanged name does not fail`() {
             // Act
             val vaultName = vault.name
             vault.updateName(vaultName)
@@ -171,7 +171,7 @@ class VaultTests : TestContext() {
 
         @ParameterizedTest
         @ArgumentsSource(BlankStringProvider::class)
-        fun `updateName with invalid name throws IllegalArgumentException`(invalidName: String) {
+        suspend fun `updateName with invalid name throws IllegalArgumentException`(invalidName: String) {
             // Act, Assert
             assertThrows<IllegalArgumentException> {
                 vault.updateName(invalidName)
@@ -179,7 +179,7 @@ class VaultTests : TestContext() {
         }
 
         @Test
-        fun `updateName with too long name throws IllegalArgumentException`() {
+        suspend fun `updateName with too long name throws IllegalArgumentException`() {
             // Arrange
             val invalidName = "1".repeat(MAX_VAULT_NAME_LENGTH + 1)
 

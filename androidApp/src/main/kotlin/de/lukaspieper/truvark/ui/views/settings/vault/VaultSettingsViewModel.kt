@@ -18,6 +18,7 @@ import de.lukaspieper.truvark.domain.vault.Vault
 import de.lukaspieper.truvark.domain.vault.VaultFactory
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.runBlocking
 import logcat.LogPriority
 import logcat.asLog
 import logcat.logcat
@@ -37,7 +38,7 @@ public class VaultSettingsViewModel(
 
     public fun updateVaultName(name: String): Boolean {
         try {
-            vault.updateName(name)
+            runBlocking { vault.updateName(name) }
             vaultName = vault.name
             return true
         } catch (_: Exception) {

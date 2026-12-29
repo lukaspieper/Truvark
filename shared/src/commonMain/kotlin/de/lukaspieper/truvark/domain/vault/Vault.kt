@@ -26,7 +26,6 @@ import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.toList
 import logcat.LogPriority
-import logcat.asLog
 import logcat.logcat
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.milliseconds
@@ -272,31 +271,10 @@ public class Vault internal constructor(
     }
 
     @Throws(Exception::class)
-    public fun updateName(updatedName: String) {
+    public suspend fun updateName(updatedName: String) {
         if (name == updatedName) return
-        val updatedConfig = config.copy(name = updatedName)
 
-        try {
-            fileSystem.openOutputStream(fileSystem.vaultFile).use { outputStream ->
-                outputStream.write(updatedConfig.toByteArray())
-            }
-
-            // Verify write
-            fileSystem.openInputStream(fileSystem.vaultFile).use { inputStream ->
-                val readVaultConfig = VaultConfig.fromByteArray(inputStream.readBytes())
-                check(readVaultConfig.name == updatedName)
-                config = readVaultConfig
-            }
-        } catch (e: Exception) {
-            logcat(LogPriority.ERROR) { e.asLog() }
-
-            logcat { "Trying to restore previous vault config." }
-            fileSystem.openOutputStream(fileSystem.vaultFile).use { outputStream ->
-                outputStream.write(config.toByteArray())
-            }
-
-            throw e
-        }
+        config = fileSystem.replaceVaultConfig(config, config.copy(name = updatedName))
     }
 
     private fun MutableMap<Uuid, IndexHandler.FileIndexHandler>.getOrCreate(
