@@ -118,6 +118,9 @@ public class VaultFactory(
 
         val vaultConfig = tryReadVaultConfig(vaultFile)
         check(vaultConfig != null) { "Could not decode VaultConfig from file." }
+        if (vaultConfig.version > VaultConfig.CURRENT_VERSION) {
+            throw UnsupportedVaultVersionException(vaultConfig.version, VaultConfig.CURRENT_VERSION)
+        }
 
         val (streamingAead, prfSet) = decryptKeysets(password, vaultConfig)
 

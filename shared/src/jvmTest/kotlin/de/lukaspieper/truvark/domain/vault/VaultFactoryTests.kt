@@ -49,6 +49,24 @@ class VaultFactoryTests : TestContext(vaultPassword = "z1zrwxrv2foHslr.rrlhxHcXC
     }
 
     @Nested
+    inner class ReadVaultConfig {
+
+        @Test
+        suspend fun `tryReadVaultConfig with unsupported vault version still returns config`() {
+            // Arrange
+            val vault = vaultFactory.createVault(vaultDirectoryInfo, vaultPassword)
+            val unsupportedConfig = vault.config.copy(version = VaultConfig.CURRENT_VERSION + 1)
+            vault.fileSystem.vaultFile.withData(unsupportedConfig.toByteArray())
+
+            // Act
+            val config = vaultFactory.tryReadVaultConfig(vault.fileSystem.vaultFile)
+
+            // Assert
+            assertEquals(VaultConfig.CURRENT_VERSION + 1, config?.version)
+        }
+    }
+
+    @Nested
     inner class DecryptVault {
 
         private val validHexEncodedSampleVaultFileContent =
@@ -98,6 +116,19 @@ class VaultFactoryTests : TestContext(vaultPassword = "z1zrwxrv2foHslr.rrlhxHcXC
                 { assertEquals(createdVault.id, decryptedVault.id) },
                 { assertEquals(createdVault.name, decryptedVault.name) },
             )
+        }
+
+        @Test
+        suspend fun `decryptVault with newer vault version throws UnsupportedVaultVersionException`() {
+            // Arrange
+            val vault = vaultFactory.createVault(vaultDirectoryInfo, vaultPassword)
+            val unsupportedConfig = vault.config.copy(version = VaultConfig.CURRENT_VERSION + 1)
+            vault.fileSystem.vaultFile.withData(unsupportedConfig.toByteArray())
+
+            // Act, Assert
+            assertThrows<UnsupportedVaultVersionException> {
+                vaultFactory.decryptVault(vaultDirectoryInfo, vaultPassword)
+            }
         }
 
         @Test

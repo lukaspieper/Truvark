@@ -17,12 +17,14 @@ import de.lukaspieper.truvark.data.io.DirectoryInfo
 import de.lukaspieper.truvark.data.preferences.PersistentPreferences
 import de.lukaspieper.truvark.data.preferences.models.BiometricConfig
 import de.lukaspieper.truvark.domain.crypto.BiometricCryptoProvider
+import de.lukaspieper.truvark.domain.vault.UnsupportedVaultVersionException
 import de.lukaspieper.truvark.domain.vault.VaultConfig
 import de.lukaspieper.truvark.domain.vault.VaultFactory
 import de.lukaspieper.truvark.shared.generated.resources.Res
 import de.lukaspieper.truvark.shared.generated.resources.biometric_unlocking_failed
 import de.lukaspieper.truvark.shared.generated.resources.error_unlocking_vault
 import de.lukaspieper.truvark.shared.generated.resources.incorrect_password
+import de.lukaspieper.truvark.shared.generated.resources.vault_requires_app_update
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.flow.Flow
@@ -192,6 +194,7 @@ public class LauncherViewModel(
             } catch (exception: Exception) {
                 logcat(LogPriority.ERROR) { exception.asLog() }
                 unlockingError.value = recentVaultInfo.config.id to when (exception) {
+                    is UnsupportedVaultVersionException -> Res.string.vault_requires_app_update
                     is GeneralSecurityException -> Res.string.incorrect_password
                     else -> Res.string.error_unlocking_vault
                 }

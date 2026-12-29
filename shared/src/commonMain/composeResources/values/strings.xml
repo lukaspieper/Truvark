@@ -28,5 +28,6 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <string name="confirm_deletion">Confirm deletion</string>
     <string name="incorrect_password">The password is incorrect.</string>
     <string name="error_unlocking_vault">Vault could not be unlocked.</string>
+    <string name="vault_requires_app_update">This vault requires a newer app version. Please update Truvark to unlock it.</string>
     <string name="biometric_unlocking_failed">Biometric unlock failed! Please use your password to unlock the vault.</string>
 </resources>

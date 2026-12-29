@@ -28,5 +28,6 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <string name="confirm_deletion">Löschen bestätigen</string>
     <string name="incorrect_password">Das Passwort ist falsch.</string>
     <string name="error_unlocking_vault">Der Tresor konnte nicht entsperrt werden.</string>
+    <string name="vault_requires_app_update">Dieser Tresor erfordert eine neuere App-Version. Bitte aktualisiere Truvark, um ihn zu entsperren.</string>
     <string name="biometric_unlocking_failed">Biometrisches Entsperren fehlgeschlagen! Bitte Passwort verwenden.</string>
 </resources>
