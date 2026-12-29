@@ -272,9 +272,7 @@ public class Vault internal constructor(
 
     @Throws(Exception::class)
     public suspend fun updateName(updatedName: String) {
-        if (name == updatedName) return
-
-        config = fileSystem.replaceVaultConfig(config, config.copy(name = updatedName))
+        config = fileSystem.safelyUpdateChangedVaultConfig(config, config.copy(name = updatedName))
     }
 
     private fun MutableMap<Uuid, IndexHandler.FileIndexHandler>.getOrCreate(

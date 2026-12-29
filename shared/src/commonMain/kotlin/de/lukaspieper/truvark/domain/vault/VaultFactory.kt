@@ -125,7 +125,12 @@ public class VaultFactory(
         val (streamingAead, prfSet) = decryptKeysets(password, vaultConfig)
 
         val vaultFileSystem = VaultFileSystem.create(fileSystem, vaultDirectory, vaultFile)
-        return Vault(vaultConfig, streamingAead, prfSet, vaultFileSystem, scheduler)
+        val currentVersionConfig = vaultFileSystem.safelyUpdateChangedVaultConfig(
+            config = vaultConfig,
+            updatedConfig = vaultConfig.copy(version = VaultConfig.CURRENT_VERSION)
+        )
+
+        return Vault(currentVersionConfig, streamingAead, prfSet, vaultFileSystem, scheduler)
     }
 
     private fun decryptKeysets(password: ByteArray, vaultConfig: VaultConfig): Pair<StreamingAead, PrfSet> {

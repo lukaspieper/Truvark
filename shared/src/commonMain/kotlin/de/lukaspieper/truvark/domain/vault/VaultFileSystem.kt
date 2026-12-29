@@ -101,7 +101,11 @@ public class VaultFileSystem private constructor(
         fileSystem.relocate(sourceFile, sourceParentDirectory, targetDirectory)
     }
 
-    internal suspend fun replaceVaultConfig(config: VaultConfig, updatedConfig: VaultConfig): VaultConfig {
+    /**
+     * Safely updates the vault config file by creating a backup of the current config before writing the new config.
+     * If both configs are equal, the update is skipped.
+     */
+    internal suspend fun safelyUpdateChangedVaultConfig(config: VaultConfig, updatedConfig: VaultConfig): VaultConfig {
         if (config == updatedConfig) return config
         require(config.id == updatedConfig.id)
 

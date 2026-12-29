@@ -89,8 +89,11 @@ class VaultFactoryTests : TestContext(vaultPassword = "z1zrwxrv2foHslr.rrlhxHcXC
                 { assertTrue(vault.config.name.isNotBlank()) },
                 { assertTrue(vault.config.encryptedStreamingAeadKeyset.isNotEmpty()) },
                 { assertTrue(vault.config.argon2Config.isNotBlank()) },
-                { assertEquals(VaultConfig.FALLBACK_VERSION, vault.config.version) },
+                { assertEquals(VaultConfig.CURRENT_VERSION, vault.config.version) },
             )
+
+            val configFromDisk = vaultFactory.tryReadVaultConfig(vault.fileSystem.vaultFile)?.version
+            assertEquals(VaultConfig.CURRENT_VERSION, configFromDisk)
         }
 
         @Test
