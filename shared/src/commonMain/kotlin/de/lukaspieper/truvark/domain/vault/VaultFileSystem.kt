@@ -141,14 +141,24 @@ public class VaultFileSystem private constructor(
             throw e
         }
 
+        deleteVaultBackup(backupFile)
+
+        return updatedConfig
+    }
+
+    internal suspend fun tryDeleteVaultBackup() {
+        fileSystem.findFileOrNull(rootDirectory, VAULT_BACKUP_FILE_NAME)?.let { backupFile ->
+            deleteVaultBackup(backupFile)
+        }
+    }
+
+    private fun deleteVaultBackup(backupFile: FileInfo) {
         try {
             fileSystem.delete(backupFile)
         } catch (e: Exception) {
-            logcat(LogPriority.WARN) { "Vault config replacement succeeded, but backup cleanup failed." }
+            logcat(LogPriority.WARN) { "Vault config backup cleanup failed." }
             logcat(LogPriority.WARN) { e.asLog() }
         }
-
-        return updatedConfig
     }
 
     //region FileSystemForwarding

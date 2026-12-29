@@ -10,11 +10,13 @@ import de.lukaspieper.truvark.test.TestContext
 import org.junit.jupiter.api.Assertions.assertArrayEquals
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertAll
 import org.junit.jupiter.api.assertDoesNotThrow
+import org.junit.jupiter.api.assertNotNull
 import org.junit.jupiter.api.assertThrows
 import javax.crypto.AEADBadTagException
 import kotlin.uuid.Uuid
@@ -111,11 +113,29 @@ class VaultFactoryTests : TestContext(vaultPassword = "z1zrwxrv2foHslr.rrlhxHcXC
         }
 
         @Test
-        suspend fun `decryptVault with wrong password does not upgrade vault`() {
+        suspend fun `decryptVault with newly created vault returns valid vault`() {
+            // Arrange
+            val createdVault = vaultFactory.createVault(vaultDirectoryInfo, vaultPassword)
+            fileSystem.createFile(vaultDirectoryInfo, "vault.backup")
+
+            // Act
+            val decryptedVault = vaultFactory.decryptVault(vaultDirectoryInfo, vaultPassword)
+
+            // Assert
+            assertAll(
+                { assertEquals(createdVault.id, decryptedVault.id) },
+                { assertEquals(createdVault.name, decryptedVault.name) },
+                { assertEquals(createdVault.config.version, decryptedVault.config.version) },
+            )
+            assertNull(fileSystem.findFileOrNull(vaultDirectoryInfo, "vault.backup"))
+        }
+
+        @Test
+        suspend fun `decryptVault with wrong password does not update vault version`() {
             // Arrange
             val legacyConfigBytes = validV1VaultFileSampleContent.hexToByteArray()
-            val vaultFile = fileSystem.createFile(vaultDirectoryInfo, VaultConfig.FILENAME)
-                .withData(legacyConfigBytes)
+            val vaultFile = fileSystem.createFile(vaultDirectoryInfo, VaultConfig.FILENAME).withData(legacyConfigBytes)
+            fileSystem.createFile(vaultDirectoryInfo, "vault.backup")
 
             // Act
             assertThrows<AEADBadTagException> {
@@ -124,19 +144,7 @@ class VaultFactoryTests : TestContext(vaultPassword = "z1zrwxrv2foHslr.rrlhxHcXC
 
             // Assert
             assertArrayEquals(legacyConfigBytes, vaultFile.readBytes())
-        }
-
-        @Test
-        suspend fun `decryptVault returns vault right after creation`() {
-            // Act
-            val createdVault = vaultFactory.createVault(vaultDirectoryInfo, vaultPassword)
-            val decryptedVault = vaultFactory.decryptVault(vaultDirectoryInfo, vaultPassword)
-
-            // Assert
-            assertAll(
-                { assertEquals(createdVault.id, decryptedVault.id) },
-                { assertEquals(createdVault.name, decryptedVault.name) },
-            )
+            assertNotNull(fileSystem.findFileOrNull(vaultDirectoryInfo, "vault.backup"))
         }
 
         @Test

@@ -123,12 +123,13 @@ public class VaultFactory(
         }
 
         val (streamingAead, prfSet) = decryptKeysets(password, vaultConfig)
-
         val vaultFileSystem = VaultFileSystem.create(fileSystem, vaultDirectory, vaultFile)
+
         val currentVersionConfig = vaultFileSystem.safelyUpdateChangedVaultConfig(
             config = vaultConfig,
             updatedConfig = vaultConfig.copy(version = VaultConfig.CURRENT_VERSION)
         )
+        vaultFileSystem.tryDeleteVaultBackup()
 
         return Vault(currentVersionConfig, streamingAead, prfSet, vaultFileSystem, scheduler)
     }
