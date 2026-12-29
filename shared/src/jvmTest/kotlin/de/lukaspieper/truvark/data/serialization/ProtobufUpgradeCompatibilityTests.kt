@@ -84,13 +84,18 @@ class ProtobufUpgradeCompatibilityTests {
         println("\nvault-config.csv")
         printCsvRow(
             serializer = VaultConfig.serializer(),
-            value = FixedFixtureValues.vaultConfig
+            value = FixedFixtureValues.vaultConfig,
+            extraColumns = listOf(FixedFixtureValues.vaultConfig.version)
         )
     }
 
     @ParameterizedTest(name = "{0}")
     @CsvFileSource(files = ["src/jvmTest/resources/protobuf/compatibility/vault-config.csv"], numLinesToSkip = 1)
-    internal fun `released vault config can be decoded by current schema`(schema: String, fixtureBase64: String) {
+    internal fun `released vault config can be decoded by current schema`(
+        schema: String,
+        fixtureBase64: String,
+        expectedVersion: Int,
+    ) {
         // Arrange
         val bytes = Base64.getDecoder().decode(fixtureBase64)
 
@@ -98,7 +103,7 @@ class ProtobufUpgradeCompatibilityTests {
         val decoded = VaultConfig.fromByteArray(bytes)
 
         // Assert
-        assertEquals(FixedFixtureValues.vaultConfig, decoded, schema)
+        assertEquals(FixedFixtureValues.vaultConfig.copy(version = expectedVersion), decoded, schema)
     }
 
     @ParameterizedTest(name = "{0}: {2}/{3}/{4}")
@@ -201,6 +206,7 @@ class ProtobufUpgradeCompatibilityTests {
             encryptedPrfKeyset = Base64.getDecoder().decode(
                 "Eo0BQ92JGa3boMjYcwyvaV165CzujsNRHU6SCOZW2dNXQEqSpsxy+XzN6thWajwABaERh6G4sP6EtoyHMICk02PTUMU33PtAJXpluMDIDMEcmeCeHaRPCtKNhrIUl8NOpD3XIRwbavecAafKElKdPmRkgF/bA+pI+G007tAJVYR0Ma9Tn1nRjjc2ld5gBf6h"
             ),
+            version = VaultConfig.CURRENT_VERSION // Not in original schema
         )
 
         val cipherFolderEntities = listOf(
