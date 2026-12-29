@@ -95,7 +95,8 @@ public class VaultFactory(
             name = name,
             argon2Config = hash.toEncodedConfigAndSalt(),
             encryptedStreamingAeadKeyset = encryptedStreamingAeadKeyset,
-            encryptedPrfKeyset = encryptedPrfKeyset
+            encryptedPrfKeyset = encryptedPrfKeyset,
+            version = VaultConfig.CURRENT_VERSION
         )
     }
 

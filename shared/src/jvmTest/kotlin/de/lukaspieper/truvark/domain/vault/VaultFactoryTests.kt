@@ -35,6 +35,7 @@ class VaultFactoryTests : TestContext(vaultPassword = "z1zrwxrv2foHslr.rrlhxHcXC
                 { assertTrue(vaultConfig.name.isNotBlank()) },
                 { assertTrue(vaultConfig.encryptedStreamingAeadKeyset.isNotEmpty()) },
                 { assertTrue(vaultConfig.argon2Config.isNotBlank()) },
+                { assertEquals(VaultConfig.CURRENT_VERSION, vaultConfig.version) },
             )
         }
 
@@ -61,10 +62,17 @@ class VaultFactoryTests : TestContext(vaultPassword = "z1zrwxrv2foHslr.rrlhxHcXC
             fileSystem.createFile(vaultDirectoryInfo, VaultConfig.FILENAME)
                 .withData(validHexEncodedSampleVaultFileContent.hexToByteArray())
 
-            // Act, Assert
-            assertDoesNotThrow {
-                vaultFactory.decryptVault(vaultDirectoryInfo, vaultPassword)
-            }
+            // Act
+            val vault = vaultFactory.decryptVault(vaultDirectoryInfo, vaultPassword)
+
+            // Assert
+            assertAll(
+                { assertTrue(vault.config.id != Uuid.NIL) },
+                { assertTrue(vault.config.name.isNotBlank()) },
+                { assertTrue(vault.config.encryptedStreamingAeadKeyset.isNotEmpty()) },
+                { assertTrue(vault.config.argon2Config.isNotBlank()) },
+                { assertEquals(VaultConfig.FALLBACK_VERSION, vault.config.version) },
+            )
         }
 
         @Test

@@ -31,10 +31,16 @@ public data class VaultConfig internal constructor(
     internal val encryptedStreamingAeadKeyset: ByteArray,
 
     @ProtoNumber(5)
-    internal val encryptedPrfKeyset: ByteArray
+    internal val encryptedPrfKeyset: ByteArray,
+
+    @ProtoNumber(6)
+    public val version: Int = FALLBACK_VERSION
 ) {
     public companion object {
         public const val FILENAME: String = "vault"
+
+        public const val CURRENT_VERSION: Int = 2
+        public const val FALLBACK_VERSION: Int = 1
 
         // The value is arbitrary chosen and still too high to display the name in the UI.
         public const val MAX_VAULT_NAME_LENGTH: Int = 64
@@ -55,6 +61,7 @@ public data class VaultConfig internal constructor(
         require(argon2Config.isNotBlank())
         require(encryptedStreamingAeadKeyset.isNotEmpty())
         require(encryptedPrfKeyset.isNotEmpty())
+        require(version > 0)
     }
 
     @Throws(Exception::class)
@@ -69,6 +76,7 @@ public data class VaultConfig internal constructor(
 
         other as VaultConfig
 
+        if (version != other.version) return false
         if (id != other.id) return false
         if (name != other.name) return false
         if (argon2Config != other.argon2Config) return false
@@ -80,7 +88,8 @@ public data class VaultConfig internal constructor(
 
     // Generated
     override fun hashCode(): Int {
-        var result = id.hashCode()
+        var result = version
+        result = 31 * result + id.hashCode()
         result = 31 * result + name.hashCode()
         result = 31 * result + argon2Config.hashCode()
         result = 31 * result + encryptedStreamingAeadKeyset.contentHashCode()

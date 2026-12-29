@@ -115,6 +115,14 @@ class ProtobufDowngradeCompatibilityTests {
                     encryptedStreamingAeadKeyset = ByteArray(162) { it.toByte() },
                     encryptedPrfKeyset = ByteArray(141) { it.toByte() },
                 ),
+                VaultConfig(
+                    id = Uuid.random(),
+                    name = "Versioned vault",
+                    argon2Config = $$"$argon2id$v=19$m=65536,t=3,p=1$AAECAwQFBgcICQoLDA0ODw",
+                    encryptedStreamingAeadKeyset = ByteArray(162) { it.toByte() },
+                    encryptedPrfKeyset = ByteArray(141) { it.toByte() },
+                    version = 2,
+                ),
             )
         }
 

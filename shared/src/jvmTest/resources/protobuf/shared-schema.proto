@@ -8,6 +8,8 @@ message VaultConfig {
   required string argon2Config = 3;
   required bytes encryptedStreamingAeadKeyset = 4;
   required bytes encryptedPrfKeyset = 5;
+  // WARNING: a default value decoded when value is missing
+  optional int32 version = 6;
 }
 
 // serial name 'de.lukaspieper.truvark.domain.entities.CipherFolderEntity'
