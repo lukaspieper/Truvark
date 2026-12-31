@@ -1,0 +1,4 @@
+- Überarbeiteter Dateibrowser und Medienanzeige im Material-3-Expressive-Design
+- Dateien sortieren und die bevorzugte Ansicht für jeden Ordner speichern
+- Verschiedene Verbesserungen an Oberfläche und Bedienung, einschließlich aktualisierter Symbole und neuer Animationen
+- App-Sprache in den Systemeinstellungen auswählbar

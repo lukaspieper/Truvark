@@ -1,0 +1,4 @@
+- Refreshed the file browser and media viewer with Material 3 Expressive design
+- Sort files and save your preferred view for each folder
+- Various UI and UX improvements, including updated icons and new animations
+- Choose the app language in system settings
