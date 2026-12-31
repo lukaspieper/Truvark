@@ -14,6 +14,7 @@ cover the most important features.
 ### Core features
 - [ ] Create a new vault
 - [ ] Open an existing vault
+- [ ] Error message is shown when opening an incompatible vault version
 - [ ] Create a new (sub)folder
 - [ ] Rename a folder
 - [ ] Rename the vault
@@ -39,7 +40,11 @@ cover the most important features.
 
 ### General
 - [ ] Switch light/dark mode (only via system settings)
-- [ ] Switch between list and grid view
+- [ ] Switch language in Android's app settings
+- [ ] Configure layout settings
+  - [ ] Switch between list and grid view
+  - [ ] Change sorting option
+  - [ ] Layout settings are saved independently per folder
 - [ ] Select items through dragging
 - [ ] Media duration is displayed
 - [ ] Settings UI is adaptive
@@ -60,7 +65,7 @@ cover the most important features.
   - [ ] Raster images (png, jpg, webp)
     - [ ] Subsampling
   - [ ] Vector images (svg)
-  - [ ] Animated images (gif)
+  - [ ] Animated images (gif, webp)
   - [ ] Scale images to match screen size/keep original size (setting/toggle)
     - [ ] Zoom into small images (keep original size)
 - [ ] Play media
