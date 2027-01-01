@@ -75,14 +75,20 @@ android {
     defaultConfig {
         minSdk = 31
         targetSdk = 37
-        versionCode = 204
-        versionName = "2.1.0"
+        versionCode = 205
+        versionName = "2.2.0"
 
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
 
         ndk {
             // Tink does not support 32-bit architectures (https://developers.google.com/tink/faq/support_for_32bit)
             abiFilters += listOf("arm64-v8a", "x86_64")
+        }
+    }
+
+    signingConfigs {
+        create("release") {
+            enableV3Signing = true
         }
     }
 
@@ -98,6 +104,7 @@ android {
             isDebuggable = true
         }
         release {
+            signingConfig = signingConfigs.getByName("release")
             resValue("string", "app_name", "Truvark")
 
             isMinifyEnabled = true
