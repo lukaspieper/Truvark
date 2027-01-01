@@ -11,7 +11,9 @@ import android.media.MediaMetadataRetriever
 import android.text.format.Formatter
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitLongPressOrCancellation
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -56,6 +58,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
@@ -443,7 +447,7 @@ private fun Modifier.cipherEntityGridDragHandler(
 ): Modifier {
     if (selectionState.mode == SelectionMode.RELOCATION) return this
 
-    return this.pointerInput(folderHierarchyLevel, selectionState) {
+    return this.pointerInput(folderHierarchyLevel.folders, folderHierarchyLevel.files, selectionState) {
         fun LazyGridState.gridItemKeyAtPosition(hitPoint: Offset): LazyGridItemInfo? {
             return layoutInfo.visibleItemsInfo.find { itemInfo ->
                 val paddingAwareHitPoint = hitPoint.copy(y = hitPoint.y + layoutInfo.viewportStartOffset)
@@ -458,33 +462,36 @@ private fun Modifier.cipherEntityGridDragHandler(
         var initial: LazyGridItemInfo? = null
         var previous: LazyGridItemInfo? = null
 
-        detectDragGesturesAfterLongPress(
+        detectLongPressDragBeforeScroll(
             onDragStart = { offset ->
-                lazyGridState.gridItemKeyAtPosition(offset)?.let { current ->
-                    initial = current
-                    previous = current
-                    updateIsDragging(true)
+                val current = lazyGridState.gridItemKeyAtPosition(offset)
+                val entity = current?.let { allGridEntities.getOrNull(it.index) }
 
-                    when (val entity = allGridEntities.getOrNull(current.index)) {
-                        is CipherFolderEntity -> selectionState.selectFolders(setOf(entity))
-                        is CipherFileEntity -> selectionState.selectFiles(setOf(entity))
+                when {
+                    current == null || entity == null -> false
+                    else -> {
+                        initial = current
+                        previous = current
+                        updateIsDragging(true)
+
+                        when (entity) {
+                            is CipherFolderEntity -> selectionState.selectFolders(setOf(entity))
+                            is CipherFileEntity -> selectionState.selectFiles(setOf(entity))
+                        }
+
+                        true
                     }
                 }
             },
-            onDragCancel = {
+            onDragFinished = {
                 initial = null
                 updateAutoScrollSpeed(0f)
                 updateIsDragging(false)
             },
-            onDragEnd = {
-                initial = null
-                updateAutoScrollSpeed(0f)
-                updateIsDragging(false)
-            },
-            onDrag = { change, _ ->
+            onDrag = { position ->
                 if (initial != null) {
-                    val distFromBottom = lazyGridState.layoutInfo.viewportSize.height - change.position.y
-                    val distFromTop = change.position.y
+                    val distFromBottom = lazyGridState.layoutInfo.viewportSize.height - position.y
+                    val distFromTop = position.y
                     val newAutoScrollSpeed = when {
                         distFromBottom < autoScrollThreshold -> autoScrollThreshold - distFromBottom
                         distFromTop < autoScrollThreshold -> -(autoScrollThreshold - distFromTop)
@@ -492,7 +499,7 @@ private fun Modifier.cipherEntityGridDragHandler(
                     }
                     updateAutoScrollSpeed(newAutoScrollSpeed)
 
-                    lazyGridState.gridItemKeyAtPosition(change.position)?.let { current ->
+                    lazyGridState.gridItemKeyAtPosition(position)?.let { current ->
                         if (previous != current) {
                             val currentIndices = when {
                                 initial!!.index < current.index -> initial!!.index..current.index
@@ -531,6 +538,32 @@ private fun Modifier.cipherEntityGridDragHandler(
                 }
             }
         )
+    }
+}
+
+private suspend fun PointerInputScope.detectLongPressDragBeforeScroll(
+    onDragStart: (Offset) -> Boolean,
+    onDragFinished: () -> Unit,
+    onDrag: (Offset) -> Unit
+) {
+    awaitEachGesture {
+        val down = awaitFirstDown(requireUnconsumed = false)
+        val longPress = awaitLongPressOrCancellation(down.id) ?: return@awaitEachGesture
+
+        if (!onDragStart(longPress.position)) return@awaitEachGesture
+        longPress.consume()
+
+        try {
+            var change = awaitPointerEvent(PointerEventPass.Initial).changes.firstOrNull { it.id == down.id }
+            while (change != null && change.pressed) {
+                change.consume()
+                onDrag(change.position)
+                change = awaitPointerEvent(PointerEventPass.Initial).changes.firstOrNull { it.id == down.id }
+            }
+            change?.consume()
+        } finally {
+            onDragFinished()
+        }
     }
 }
 
