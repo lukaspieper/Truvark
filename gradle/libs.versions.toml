@@ -7,7 +7,7 @@ kotlin = "2.4.21"
 composeMultiplatform = "1.13.0"
 
 # Android
-agp = "9.3.1"
+agp = "9.5.3"
 koin = "4.2.2"
 koin-plugin = "1.2.4"
 accompanist = "0.37.3"
